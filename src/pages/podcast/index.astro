@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { APPLE_PODCAST, SPOTIFY_EMBED, SPOTIFY_SHOW, YOUTUBE } from '../../data/site';
 
-const title = 'Podcast Del Caos al Foco | Marian Montilla · Bellarulox';
+const title = 'Podcast | Marian Montilla · Bellarulox';
 const description =
-  'Escucha el podcast Del Caos al Foco con Marian Montilla en Spotify, Apple Podcasts y YouTube. Negocio, IA, mentalidad y contenido.';
+  'Escucha el podcast de Marian Montilla en Spotify, Apple Podcasts y YouTube. Negocio, IA, mentalidad y contenido.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'PodcastSeries',
-  name: 'Del Caos al Foco',
+  name: 'Podcast de Marian Montilla',
   author: { '@type': 'Person', name: 'Marian Montilla' },
   url: 'https://bellarulox.com/podcast/',
   sameAs: [SPOTIFY_SHOW, APPLE_PODCAST, YOUTUBE],
@@ -25,8 +25,8 @@ const jsonLd = {
     <div class="wrap">
       <div>
         <p class="crumb"><a href="/">Inicio</a> &nbsp;/&nbsp; <b>Podcast</b></p>
-        <span class="eyebrow">Del Caos al Foco</span>
-        <h1>Del Caos al Foco, el podcast</h1>
+        <span class="eyebrow">Podcast</span>
+        <h1>El podcast</h1>
         <p class="lead">Historias y conversaciones sobre negocio, IA, mentalidad y contenido, para escuchar mientras manejas, cocinas o caminas.</p>
         <div class="ctas">
           <a class="btn btn-primary" href={SPOTIFY_SHOW} target="_blank" rel="noopener noreferrer">Spotify</a>
@@ -51,7 +51,7 @@ const jsonLd = {
           src={SPOTIFY_EMBED}
           height="352"
           loading="lazy"
-          title="Del Caos al Foco en Spotify"
+          title="Podcast en Spotify"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           allowfullscreen
         ></iframe>
@@ -64,7 +64,7 @@ const jsonLd = {
     title="¿Quieres aplicarlo en tu negocio?"
     href="/aprende/"
     label="Aprende a hacerlo"
-    secondaryHref="/agenda/?servicio=llamada"
+    secondaryHref="/agenda/"
     secondaryLabel="Agenda una llamada"
   />
 </Base>

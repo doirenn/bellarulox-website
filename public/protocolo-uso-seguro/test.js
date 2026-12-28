@@ -717,7 +717,7 @@
         
         const frasesAdded = subFrases.slice(0, 2).join(" ");
         
-        serviceBody = `Recibiste un aviso temporal y el test ayuda a ver qué pudo influir. ${frasesAdded} Que sea temporal no asegura que no vuelva a pasar ni que no pase a permanente. Este servicio identifica el aviso, corrige lo que pudo causarlo, arma un reinicio gradual de 14 días y activa tu plan B. 120 USD, con el kit incluido y 2 semanas de seguimiento. No desbloquea la cuenta: solo WhatsApp decide.`;
+        serviceBody = `Recibiste un aviso temporal y el test ayuda a ver qué pudo influir. ${frasesAdded} Que sea temporal no asegura que no vuelva a pasar ni que no pase a permanente. Este servicio identifica el aviso, corrige lo que pudo causarlo, arma un reinicio gradual de 14 días y activa tu plan B. El valor se confirma en la conversación, con el kit incluido y 2 semanas de seguimiento. No desbloquea la cuenta: solo WhatsApp decide.`;
         serviceBtns = [{ text: "Quiero acompañamiento", service: "el acompañamiento después de un bloqueo temporal" }];
         extraLink = { text: "Mientras tanto, revisa qué hacer según tu aviso", href: "#bloqueo" };
 
@@ -732,12 +732,12 @@
         if (res.riesgoColor === 'amarillo' || res.riesgoColor === 'rojo') {
           serviceSuggestedName = "Auditoría preventiva";
           serviceTitle = "Lo que te sugiere este resultado: una auditoría preventiva";
-          serviceBody = `Tu cuenta no ha recibido avisos, pero el test encontró prácticas que pueden exponerla. Revisarlas ahora, antes de un aviso, es lo más sencillo. La Auditoría preventiva revisa tu cuenta, tus envíos y tu configuración en Meta, y te deja un informe por escrito y tu plan B listo. 120 USD, con el kit incluido y 2 semanas de seguimiento. Ningún servicio puede asegurar que WhatsApp no limite una cuenta.`;
+          serviceBody = `Tu cuenta no ha recibido avisos, pero el test encontró prácticas que pueden exponerla. Revisarlas ahora, antes de un aviso, es lo más sencillo. La Auditoría preventiva revisa tu cuenta, tus envíos y tu configuración en Meta, y te deja un informe por escrito y tu plan B listo. El valor se confirma en la conversación, con el kit incluido y 2 semanas de seguimiento. Ningún servicio puede asegurar que WhatsApp no limite una cuenta.`;
           serviceBtns = [{ text: "Quiero la Auditoría preventiva", service: "Auditoría preventiva" }];
         } else if (res.riesgoColor === 'verde' && res.recColor !== 'verde') {
           serviceSuggestedName = "Auditoría preventiva";
           serviceTitle = "Lo que te sugiere este resultado: tener un plan B";
-          serviceBody = `Tu forma de escribir sigue buenas prácticas, pero hoy tu negocio dependería de WhatsApp si la cuenta fallara. La Auditoría preventiva (120 USD) incluye tu plan B completado: hoja de contactos, avisos de emergencia y protocolo. Si prefieres hacerlo tú, el kit ($${CONFIG.precios.kit} USD) trae las mismas piezas. Verde no significa que no puedan limitar tu cuenta.`;
+          serviceBody = `Tu forma de escribir sigue buenas prácticas, pero hoy tu negocio dependería de WhatsApp si la cuenta fallara. La Auditoría preventiva incluye tu plan B completado: hoja de contactos, avisos de emergencia y protocolo. Si prefieres hacerlo tú, el kit trae las mismas piezas. Verde no significa que no puedan limitar tu cuenta.`;
           serviceBtns = [
             { text: "Quiero la Auditoría preventiva", service: "Auditoría preventiva" },
             { text: "Ver el kit", href: "#kit" }
@@ -745,7 +745,7 @@
         } else {
           serviceSuggestedName = "Kit Protocolo de Uso Seguro";
           serviceTitle = "Tu resultado es sólido";
-          serviceBody = `Tu forma de usar WhatsApp y tu plan B están bien encaminados. No necesitas un servicio para empezar: el kit ($${CONFIG.precios.kit} USD) te ayuda a mantenerlo. Si quieres una mirada externa, la Auditoría preventiva (120 USD) revisa lo que el test no puede ver, como tu configuración en Meta. Verde no significa que no puedan limitar tu cuenta.`;
+          serviceBody = `Tu forma de usar WhatsApp y tu plan B están bien encaminados. No necesitas un servicio para empezar: el kit te ayuda a mantenerlo. Si quieres una mirada externa, la Auditoría preventiva revisa lo que el test no puede ver, como tu configuración en Meta. Verde no significa que no puedan limitar tu cuenta.`;
           serviceBtns = [{ text: "Ver el kit", href: "#kit" }];
         }
 
@@ -832,7 +832,7 @@
           </div>
 
           <p style="font-size: 0.875rem; color: #2a2a2a; margin-bottom: 30px;">
-            <strong>Servicio de lista:</strong> auditoría de WhatsApp y asesoría para verificar en Meta, 120 USD. La aprobación depende de Meta. El caso de un bloqueo permanente está [POR DEFINIR]. El kit cuesta $${CONFIG.precios.kit} USD. Si Meta te pide un sitio con dominio propio, también puedo ayudarte (se cotiza aparte). <a href="/mensajes-y-citas/" style="color: var(--c-indigo); text-decoration: underline;">Ver mensajes y citas</a>.
+            <strong>Servicio de lista:</strong> auditoría de WhatsApp y asesoría para verificar en Meta. El valor se confirma al conversar. La aprobación depende de Meta. El caso de un bloqueo permanente está [POR DEFINIR]. El kit está en la tienda. Si Meta te pide un sitio con dominio propio, también puedo ayudarte (se cotiza aparte). <a href="/mensajes-y-citas/" style="color: var(--c-indigo); text-decoration: underline;">Ver mensajes y citas</a>.
           </p>
 
           <h3 class="title-small" style="margin-bottom: 16px;">Tus siguientes pasos</h3>

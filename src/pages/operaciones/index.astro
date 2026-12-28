@@ -9,7 +9,7 @@ import CtaBand from '../../components/CtaBand.astro';
 
 const title = 'Operaciones y automatización con plan mensual | Marian Montilla';
 const description =
-  'Operaciones y automatización con plan mensual para coaches, creadores de cursos y negocios de servicios pequeños. Precios en USD.';
+  'Operaciones y automatización con plan mensual para coaches, creadores de cursos y negocios de servicios pequeños. La propuesta se arma después del diagnóstico.';
 ---
 
 <Base title={title} description={description} path="/operaciones/">
@@ -21,7 +21,7 @@ const description =
         <h1>Que tu operación no dependa de ti</h1>
         <p class="lead">Operaciones y automatización con plan mensual para coaches, creadores de cursos y negocios de servicios pequeños.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="/agenda/?servicio=operaciones">Agenda una llamada</a>
+          <a class="btn btn-primary" href="/agenda/">Agenda una llamada</a>
         </div>
       </div>
       <div class="suena">
@@ -49,27 +49,27 @@ const description =
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Planes</span><h2>Planes mensuales en USD</h2></div>
-      <!-- TODO Marian: el nombre del plan de 450 USD choca con el paquete local Web Esencial. -->
+      <div class="sec-head"><span class="eyebrow">Planes</span><h2>Planes mensuales</h2></div>
+      
       <PriceTable
         headers={['Plan', 'Precio', 'Tiempo']}
         rows={[
           {
             title: '[POR DEFINIR]',
             detail: 'Nombre del plan pendiente',
-            price: '450 USD/mes',
+            price: 'A consultar',
             renewal: 'hasta 8 h',
           },
           {
             title: 'Socio',
-            price: '650 USD/mes',
+            price: 'A consultar',
             renewal: 'hasta 12 h',
           },
         ]}
       />
       <div class="incluye" style="margin-top:20px">
-        <div class="inc"><h3>Plan de 450 USD al mes</h3><p>Mantenimiento de CRM, correos y plataforma de cursos; 2 automatizaciones pequeñas; reporte mensual.</p></div>
-        <div class="inc"><h3>Socio</h3><p>Todo lo del plan de 450 USD, más 1 mejora grande al mes (por ejemplo, un agente de voz con IA o el orden del buzón de soporte) y una llamada mensual.</p></div>
+        <div class="inc"><h3>Plan mensual</h3><p>Mantenimiento de CRM, correos y plataforma de cursos; 2 automatizaciones pequeñas; reporte mensual.</p></div>
+        <div class="inc"><h3>Socio</h3><p>Todo lo del plan mensual, más 1 mejora grande al mes (por ejemplo, un agente de voz con IA o el orden del buzón de soporte) y una llamada mensual.</p></div>
       </div>
     </div>
   </section>
@@ -79,9 +79,9 @@ const description =
       <div class="oferta a">
         <span class="eyebrow">Para empezar</span>
         <h3>Revisión de tu negocio</h3>
-        <p>Reviso cómo opera tu negocio (herramientas, procesos, comunicación) y te entrego un plan concreto de qué simplificar y automatizar primero. Si después tomas un plan mensual, partimos de ahí. Antes, una llamada gratis de 20 minutos.</p>
-        <div class="precios"><div class="precio"><small>Internacional</small><b>150 USD</b></div></div>
-        <a class="btn btn-primary" href="/agenda/?servicio=operaciones">Agenda una llamada</a>
+        <p>Reviso cómo opera tu negocio (herramientas, procesos, comunicación) y te entrego un plan concreto de qué simplificar y automatizar primero. Si después tomas un plan mensual, partimos de ahí. Antes, una Llamada de diagnóstico de 30 minutos por Google Meet.</p>
+        
+        <a class="btn btn-primary" href="/agenda/">Agenda una llamada</a>
       </div>
     </div>
     <div class="wrap">

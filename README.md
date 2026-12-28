@@ -37,10 +37,11 @@ El build deja los archivos en `dist`.
 - `/podcast/`
 - `/recursos/`
 - `/protocolo-uso-seguro/` test de WhatsApp
-- `/agenda/` llamada de 20 minutos
+- `/agenda/` Llamada de diagnóstico
 - `/contacto/` formulario, sin agenda
 - `/en/` inicio en inglés
+- `/en/book/` agenda en inglés
 
-`/hiring/` redirige a `/`.
+`/hiring/` redirige a `/`. `/en/agenda/` redirige a `/en/book/`.
 
 Redirecciones: `/arquitectura-b2b/` va a `/operaciones/` y `/del-caos-al-foco/` va a `/aprende/`.

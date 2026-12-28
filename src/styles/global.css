@@ -82,7 +82,7 @@ section{padding:120px 0}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :focus-visible{outline:2px solid var(--dorado);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-40px;background:var(--fucsia);color:#fff;padding:8px 14px;border-radius:999px;z-index:20}
+.skip{position:absolute;left:12px;top:-80px;background:var(--fucsia);color:#fff;padding:8px 14px;border-radius:999px;z-index:20}
 .skip:focus{top:12px}
 .socials a{border:1px solid rgba(185,174,190,.3);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--crema)}
 input.field,textarea.field{width:100%;font-family:var(--sans);color:var(--tinta);background:#fff}

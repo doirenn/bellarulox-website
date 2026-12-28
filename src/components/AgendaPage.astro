@@ -1,0 +1,95 @@
+---
+import { BOOKING_URL } from '../data/site';
+import { agendaOf } from '../i18n/agenda';
+import { contactoPath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = agendaOf(locale);
+const notify = contactoPath(locale, 'taller');
+---
+
+<section class="ag-hero">
+  <div class="wrap">
+    <span class="pill">{t.pill}</span>
+    <h1>{t.h1a}<span class="br">{t.h1b}<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 50 2, 100 18, 150 8 S 250 14, 297 5"/></svg></span></h1>
+    <p class="lede">{t.lead}</p>
+  </div>
+</section>
+
+<section class="ag">
+  <div class="wrap">
+    <div class="ag-grid">
+      <article class="ag-main">
+        <div class="ds gold"><div><small>{t.badgeSmall}</small>{t.badge}</div></div>
+        <span class="pill">{t.start}</span>
+        <h2>{t.title}</h2>
+        <div class="meta"><span>{t.duration}</span><span>{t.meet}</span></div>
+        <p>{t.intro}</p>
+        <form class="af" id="formulario" onsubmit="return false">
+          <span class="step">{t.step}</span>
+          <div class="row2">
+            <div class="fl"><label for="n">{t.name}</label><input class="in" id="n" name="nombre" autocomplete="name" placeholder={t.namePh} /></div>
+            <div class="fl"><label for="e">{t.email}</label><input class="in" id="e" name="correo" type="email" autocomplete="email" placeholder={t.emailPh} /></div>
+          </div>
+          <div class="fl"><label for="wa">{t.whatsapp} <small>{t.optional}</small></label><input class="in" id="wa" name="whatsapp" type="tel" autocomplete="tel" placeholder={t.whatsappPh} /></div>
+          <div class="fl">
+            <span class="lb">{t.workshopQ}</span>
+            <div class="opts yn">
+              <label class="opt r"><input type="radio" name="taller" value="si" /><span>{t.yes}</span></label>
+              <label class="opt r"><input type="radio" name="taller" value="no" /><span>{t.no}</span></label>
+            </div>
+            <div class="fl sub" id="cual" hidden>
+              <label for="c">{t.which}</label>
+              <input class="in" id="c" name="cual" placeholder={t.whichPh} />
+            </div>
+          </div>
+          <div class="fl"><label for="giro">{t.giro} <small>{t.giroHint}</small></label><textarea class="in" id="giro" name="giro" placeholder={t.giroPh}></textarea></div>
+          <div class="fl"><label for="q">{t.need}</label><textarea class="in grande" id="q" name="necesitas" placeholder={t.needPh}></textarea></div>
+          <div class="fl"><label for="redes">{t.links} <small>{t.optional}</small></label><input class="in" id="redes" name="enlaces" placeholder={t.linksPh} /></div>
+          <div class="go">
+            <a class="btn bf" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{t.book}</a>
+            <p>{t.bookHint}</p>
+          </div>
+        </form>
+      </article>
+      <aside class="side">
+        <article class="ic uno">
+          <div class="bdg"><img src="/assets/luna_creciente_dorado.svg" alt="" /></div>
+          <span class="pill">{t.next}</span>
+          <h3>{t.oneTitle}</h3>
+          <p>{t.oneText}</p>
+          <ul>
+            <li><b>{t.oneLoose}</b>{t.oneLooseText}</li>
+            <li><b>{t.onePack}</b>{t.onePackText}</li>
+          </ul>
+          <p class="nota"><b>i</b>{t.oneNote}</p>
+        </article>
+        <article class="ic tal">
+          <div class="bdg"><img src="/assets/loto_dorado.svg" alt="" /></div>
+          <span class="pill">{t.workshops}</span>
+          <h3>{t.learnTitle}</h3>
+          <p>{t.learnText}</p>
+          <a class="btn" href={notify}>{t.learnCta}</a>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var box = document.getElementById('cual');
+    if (!box) return;
+    function paint() {
+      var chosen = document.querySelector('input[name="taller"]:checked');
+      box.hidden = !chosen || chosen.value !== 'si';
+    }
+    document.querySelectorAll('input[name="taller"]').forEach(function (input) {
+      input.addEventListener('change', paint);
+    });
+    paint();
+  })();
+</script>

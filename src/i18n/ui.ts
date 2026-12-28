@@ -11,23 +11,30 @@ export function stripLocale(path: string) {
 }
 
 /** Rutas que ya tienen versión en inglés. El resto sigue en español. */
-const translated = new Set(['/', '/agenda/', '/contacto/']);
+const translated = new Set(['/', '/agenda/', '/book/', '/contacto/']);
 
 export function localePath(locale: Locale, path: string) {
   const bare = stripLocale(path);
-  if (locale === 'es') return bare;
+  if (bare === '/agenda/' || bare === '/book/') {
+    return locale === 'en' ? '/en/book/' : '/agenda/';
+  }
+  if (locale === 'es') return bare === '/book/' ? '/agenda/' : bare;
   if (!translated.has(bare)) return '/en/';
   return bare === '/' ? '/en/' : `/en${bare}`;
 }
 
-export function agendaPath(locale: Locale, servicio: string) {
-  const base = locale === 'en' ? '/en/agenda/' : '/agenda/';
-  return `${base}?servicio=${servicio}`;
+export function agendaPath(locale: Locale) {
+  return locale === 'en' ? '/en/book/' : '/agenda/';
 }
 
 export function contactoPath(locale: Locale, servicio = 'otro') {
   const base = locale === 'en' ? '/en/contacto/' : '/contacto/';
   return `${base}?servicio=${servicio}`;
+}
+
+export function homeHash(locale: Locale, hash: string) {
+  const base = locale === 'en' ? '/en/' : '/';
+  return `${base}${hash}`;
 }
 
 export const ui = {
@@ -38,21 +45,29 @@ export const ui = {
     lang: 'Idioma',
     cta: 'Agenda una llamada',
     nav: [
-      { href: '/', label: 'Inicio' },
-      { href: '/que-te-encuentren/', label: 'Que te encuentren' },
-      { href: '/mensajes-y-citas/', label: 'Mensajes y citas' },
-      { href: '/operaciones/', label: 'Operaciones' },
-      { href: '/aprende/', label: 'Aprende' },
+      { href: '/', label: 'Inicio', hash: false },
+      { href: '/#servicios', label: 'Servicios', hash: true },
+      { href: '/#como-trabajo', label: 'Cómo trabajo', hash: true },
+      { href: '/#taller', label: 'Taller', hash: true },
+      { href: '/#quien-soy', label: 'Quién soy', hash: true },
+      { href: '/#preguntas', label: 'Preguntas', hash: true },
     ],
-    frentesTitle: 'Cómo te ayudo',
+    helpTitle: 'Cómo te ayudo',
+    help: [
+      { href: '/#servicios', label: 'Diagnóstico' },
+      { href: '/#servicios', label: 'IA y automatizaciones' },
+      { href: '/#servicios', label: 'Seguimiento de clientes' },
+      { href: '/#taller', label: 'Taller' },
+    ],
     more: 'Más',
     talk: 'Hablemos',
+    agenda: 'Agenda',
     podcast: 'Podcast',
-    resources: 'Recursos',
-    test: 'Test WhatsApp',
-    sites: 'Webs en Manta',
+    faq: 'Preguntas frecuentes',
+    press: 'Prensa y podcasts: escríbeme a',
+    callLine: 'Llamada de diagnóstico · 30 min por Google Meet',
     motto: 'Crea. Organiza. Manifiesta.',
-    where: 'Trabajo online, a cualquier país. La visita presencial se ofrece aparte, con un fee adicional.',
+    where: 'Desde Manta, Ecuador · Online a cualquier país',
     pay: 'Pagos: tarjeta, transferencia o Deuna (Ecuador); PayPal para otros países.',
     rights: '© 2026 Marian Montilla · Bellarulox',
   },
@@ -63,21 +78,29 @@ export const ui = {
     lang: 'Language',
     cta: 'Book a call',
     nav: [
-      { href: '/en/', label: 'Home' },
-      { href: '/que-te-encuentren/', label: 'Get found' },
-      { href: '/mensajes-y-citas/', label: 'Messages and bookings' },
-      { href: '/operaciones/', label: 'Operations' },
-      { href: '/aprende/', label: 'Learn' },
+      { href: '/en/', label: 'Home', hash: false },
+      { href: '/en/#servicios', label: 'Services', hash: true },
+      { href: '/en/#como-trabajo', label: 'How I work', hash: true },
+      { href: '/en/#taller', label: 'Workshop', hash: true },
+      { href: '/en/#quien-soy', label: 'About', hash: true },
+      { href: '/en/#preguntas', label: 'Questions', hash: true },
     ],
-    frentesTitle: 'How I help',
+    helpTitle: 'How I help',
+    help: [
+      { href: '/en/#servicios', label: 'Diagnostic' },
+      { href: '/en/#servicios', label: 'AI and automations' },
+      { href: '/en/#servicios', label: 'Client follow-up' },
+      { href: '/en/#taller', label: 'Workshop' },
+    ],
     more: 'More',
     talk: 'Let us talk',
+    agenda: 'Book',
     podcast: 'Podcast',
-    resources: 'Resources',
-    test: 'WhatsApp test',
-    sites: 'Webs in Manta',
+    faq: 'Frequently asked questions',
+    press: 'Press & podcasts: email',
+    callLine: 'Diagnostic Call · 30 min via Google Meet',
     motto: 'Create. Organize. Manifest.',
-    where: 'I work online, for any country. An in-person visit is offered separately, with an additional fee.',
+    where: 'From Manta, Ecuador · Online for any country',
     pay: 'Payments: card, transfer or Deuna (Ecuador); PayPal for other countries.',
     rights: '© 2026 Marian Montilla · Bellarulox',
   },

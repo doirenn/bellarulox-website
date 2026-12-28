@@ -4,8 +4,11 @@ import { localeFromPath, localePath, ui, agendaPath } from '../i18n/ui';
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const t = ui[locale];
+const onAgenda = path === '/agenda/' || path === '/en/book/' || path === '/en/agenda/';
+const ctaHref = onAgenda ? '#formulario' : agendaPath(locale);
 
-function active(href: string) {
+function active(href: string, hash: boolean) {
+  if (hash) return false;
   if (href === '/' || href === '/en/') return path === href;
   return path === href || path.startsWith(href);
 }
@@ -24,7 +27,7 @@ const { look } = Astro.props;
     </a>
     <ul class="c-links" id="mobile-menu">
       {t.nav.map((item) => (
-        <li><a href={item.href} class={active(item.href) ? 'on' : undefined} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        <li><a href={item.href} class={active(item.href, item.hash) ? 'on' : undefined} aria-current={active(item.href, item.hash) ? 'page' : undefined}>{item.label}</a></li>
       ))}
     </ul>
     <div class="c-right">
@@ -32,7 +35,7 @@ const { look } = Astro.props;
         <a href={esHref} hreflang="es" aria-current={locale === 'es' ? 'true' : undefined}>ES</a>
         <a href={enHref} hreflang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
       </div>
-      <a class="btn bp" href={agendaPath(locale, 'llamada')}>{t.cta}</a>
+      <a class="btn bp" href={ctaHref}>{t.cta}</a>
       <button class="c-burger" id="mobile-menu-btn" type="button" aria-label={t.menu} aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -44,7 +47,7 @@ const { look } = Astro.props;
     <nav class="nav" id="mobile-menu" aria-label="Principal">
       {
         t.nav.map((item) => (
-          <a href={item.href} class={active(item.href) ? 'on' : undefined} aria-current={active(item.href) ? 'page' : undefined}>
+          <a href={item.href} class={active(item.href, item.hash) ? 'on' : undefined} aria-current={active(item.href, item.hash) ? 'page' : undefined}>
             {item.label}
           </a>
         ))
@@ -53,13 +56,13 @@ const { look } = Astro.props;
         <a href={esHref} aria-current={locale === 'es' ? 'true' : undefined} hreflang="es">ES</a>
         <a href={enHref} aria-current={locale === 'en' ? 'true' : undefined} hreflang="en">EN</a>
       </div>
-      <a class="btn btn-primary nav-cta" href={agendaPath(locale, 'llamada')}>{t.cta}</a>
+      <a class="btn btn-primary nav-cta" href={ctaHref}>{t.cta}</a>
     </nav>
     <div class="lang desk-lang" aria-label={t.lang}>
       <a href={esHref} aria-current={locale === 'es' ? 'true' : undefined} hreflang="es">ES</a>
       <a href={enHref} aria-current={locale === 'en' ? 'true' : undefined} hreflang="en">EN</a>
     </div>
-    <a class="btn btn-primary header-cta" href={agendaPath(locale, 'llamada')}>{t.cta}</a>
+    <a class="btn btn-primary header-cta" href={ctaHref}>{t.cta}</a>
     <button class="menu-btn" id="mobile-menu-btn" type="button" aria-label={t.menu} aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>

@@ -10,3 +10,5 @@
 /sitemap.xml /sitemap-index.xml 301
 /hiring / 301
 /hiring/ / 301
+/en/agenda /en/book/ 301
+/en/agenda/ /en/book/ 301

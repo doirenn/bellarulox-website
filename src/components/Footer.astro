@@ -1,5 +1,5 @@
 ---
-import { EMAIL, SITIOS_URL, SOCIALS, WHATSAPP_URL } from '../data/site';
+import { BOOKING_URL, EMAIL, SOCIALS, WHATSAPP_URL } from '../data/site';
 import { agendaPath, localeFromPath, ui } from '../i18n/ui';
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -15,6 +15,8 @@ const marks: Record<string, string> = {
   Threads: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z',
   LinkedIn: 'M6 9v11M6 5h.01M10 20v-7a3 3 0 0 1 6 0v7M16 9v11',
 };
+const faqHref = locale === 'en' ? '/en/#preguntas' : '/#preguntas';
+const podcastHref = '/podcast/';
 ---
 
 {look === 'c' ? (
@@ -28,24 +30,24 @@ const marks: Record<string, string> = {
         <p>{t.pay}</p>
       </div>
       <div>
-        <h4>{t.frentesTitle}</h4>
-        <ul>{t.nav.slice(1).map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+        <h4>{t.helpTitle}</h4>
+        <ul>{t.help.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
       </div>
       <div>
         <h4>{t.more}</h4>
         <ul>
-          <li><a href="/podcast/">{t.podcast}</a></li>
-          <li><a href="/recursos/">{t.resources}</a></li>
-          <li><a href="/protocolo-uso-seguro/">{t.test}</a></li>
-          <li><a href={SITIOS_URL} target="_blank" rel="noopener noreferrer">{t.sites}</a></li>
-          <li><a href={locale === 'en' ? '/en/contacto/' : '/contacto/'}>{t.talk}</a></li>
+          <li><a href={agendaPath(locale)}>{t.agenda}</a></li>
+          <li><a href={podcastHref}>{t.podcast}</a></li>
+          <li><a href={faqHref}>{t.faq}</a></li>
         </ul>
+        <p class="foot-prensa">{t.press}{' '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
       <div>
         <h4>{t.talk}</h4>
         <ul>
           <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
           <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{t.callLine}</a></li>
         </ul>
         <div class="soc">
           {SOCIALS.map((item) => (
@@ -54,7 +56,7 @@ const marks: Record<string, string> = {
             </a>
           ))}
         </div>
-        <a class="btn bp" style="margin-top:18px" href={agendaPath(locale, 'llamada')}>{t.cta}</a>
+        <a class="btn bp" style="margin-top:18px" href={agendaPath(locale)}>{t.cta}</a>
       </div>
     </div>
     <div class="copy"><span>{t.rights}</span><span>{t.motto}</span></div>
@@ -71,33 +73,33 @@ const marks: Record<string, string> = {
         <p style="margin-top:8px">{t.pay}</p>
       </div>
       <div>
-        <h4>{t.frentesTitle}</h4>
+        <h4>{t.helpTitle}</h4>
         <ul>
-          {t.nav.slice(1).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {t.help.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
       </div>
       <div>
         <h4>{t.more}</h4>
         <ul>
-          <li><a href="/podcast/">{t.podcast}</a></li>
-          <li><a href="/recursos/">{t.resources}</a></li>
-          <li><a href="/protocolo-uso-seguro/">{t.test}</a></li>
-          <li><a href={SITIOS_URL} target="_blank" rel="noopener noreferrer">{t.sites}</a></li>
-          <li><a href={locale === 'en' ? '/en/contacto/' : '/contacto/'}>{t.talk}</a></li>
+          <li><a href={agendaPath(locale)}>{t.agenda}</a></li>
+          <li><a href={podcastHref}>{t.podcast}</a></li>
+          <li><a href={faqHref}>{t.faq}</a></li>
         </ul>
+        <p class="foot-prensa">{t.press}{' '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
       <div>
         <h4>{t.talk}</h4>
         <ul>
           <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
           <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{t.callLine}</a></li>
         </ul>
         <div class="socials">
           {SOCIALS.map((item) => (
             <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
           ))}
         </div>
-        <a class="btn btn-primary" style="margin-top:24px;min-height:46px" href={agendaPath(locale, 'llamada')}>{t.cta}</a>
+        <a class="btn btn-primary" style="margin-top:24px;min-height:46px" href={agendaPath(locale)}>{t.cta}</a>
       </div>
     </div>
     <div class="foot-bottom">

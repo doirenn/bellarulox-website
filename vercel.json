@@ -30,6 +30,8 @@
     { "source": "/sistemas/", "destination": "/operaciones/", "permanent": true },
     { "source": "/sistemas.html", "destination": "/operaciones/", "permanent": true },
     { "source": "/hiring", "destination": "/", "permanent": true },
-    { "source": "/hiring/", "destination": "/", "permanent": true }
+    { "source": "/hiring/", "destination": "/", "permanent": true },
+    { "source": "/en/agenda", "destination": "/en/book/", "permanent": true },
+    { "source": "/en/agenda/", "destination": "/en/book/", "permanent": true }
   ]
 }
