@@ -1,5 +1,5 @@
 ---
-import { BOOKING_URL, EMAIL, SOCIALS, WHATSAPP_URL } from '../data/site';
+import { BOOKING_URL, EMAIL, SOCIALS, SPOTIFY_SHOW, WHATSAPP_URL } from '../data/site';
 import { agendaPath, localeFromPath, ui } from '../i18n/ui';
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -16,7 +16,7 @@ const marks: Record<string, string> = {
   LinkedIn: 'M6 9v11M6 5h.01M10 20v-7a3 3 0 0 1 6 0v7M16 9v11',
 };
 const faqHref = locale === 'en' ? '/en/#preguntas' : '/#preguntas';
-const podcastHref = '/podcast/';
+const podcastHref = SPOTIFY_SHOW;
 ---
 
 {look === 'c' ? (
@@ -37,7 +37,7 @@ const podcastHref = '/podcast/';
         <h4>{t.more}</h4>
         <ul>
           <li><a href={agendaPath(locale)}>{t.agenda}</a></li>
-          <li><a href={podcastHref}>{t.podcast}</a></li>
+          <li><a href={podcastHref} target="_blank" rel="noopener">{t.podcast}</a></li>
           <li><a href={faqHref}>{t.faq}</a></li>
         </ul>
         <p class="foot-prensa">{t.press}{' '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
@@ -46,7 +46,7 @@ const podcastHref = '/podcast/';
         <h4>{t.talk}</h4>
         <ul>
           <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-          <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{t.callLine}</a></li>
         </ul>
         <div class="soc">
@@ -82,7 +82,7 @@ const podcastHref = '/podcast/';
         <h4>{t.more}</h4>
         <ul>
           <li><a href={agendaPath(locale)}>{t.agenda}</a></li>
-          <li><a href={podcastHref}>{t.podcast}</a></li>
+          <li><a href={podcastHref} target="_blank" rel="noopener">{t.podcast}</a></li>
           <li><a href={faqHref}>{t.faq}</a></li>
         </ul>
         <p class="foot-prensa">{t.press}{' '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
@@ -91,7 +91,7 @@ const podcastHref = '/podcast/';
         <h4>{t.talk}</h4>
         <ul>
           <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-          <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href={WHATSAPP_URL} target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{t.callLine}</a></li>
         </ul>
         <div class="socials">

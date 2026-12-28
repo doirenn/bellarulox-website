@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { APPLE_PODCAST, SPOTIFY_SHOW, YOUTUBE } from '../../data/site';
+import { APPLE_PODCAST, SPOTIFY_SHOW, WORKSHOP_WAITLIST_URL, YOUTUBE } from '../../data/site';
 
 const title = 'Aprende a hacerlo | Marian Montilla · Bellarulox';
 const description =
@@ -38,7 +38,7 @@ const description =
           <h3>Talleres virtuales</h3>
           <p>Sesiones en vivo sobre un tema puntual (por ejemplo, Google Business, WhatsApp Business, agendamiento o IA aplicada al trabajo). Las próximas fechas se publican aquí.</p>
           <!-- TODO Marian: lista de talleres -->
-          <span class="opt">Avísame de la próxima edición</span>
+          <a class="opt" href={WORKSHOP_WAITLIST_URL} target="_blank" rel="noopener">Avísame de la próxima edición</a>
         </div>
         <div class="inc">
           <img src="/assets/rosa_dorado.svg" alt="" />

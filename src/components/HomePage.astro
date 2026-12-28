@@ -1,6 +1,7 @@
 ---
-import { agendaPath, contactoPath, type Locale } from '../i18n/ui';
+import { agendaPath, type Locale } from '../i18n/ui';
 import { homeOf } from '../i18n/home';
+import { WORKSHOP_WAITLIST_URL } from '../data/site';
 
 interface Props {
   locale: Locale;
@@ -9,7 +10,7 @@ const { locale } = Astro.props;
 const t = homeOf(locale);
 const s = t.stickers;
 const book = agendaPath(locale);
-const notify = contactoPath(locale, 'taller');
+const notify = WORKSHOP_WAITLIST_URL;
 const motto = t.motto.join(' ');
 ---
 
@@ -137,7 +138,7 @@ const motto = t.motto.join(' ');
         <span class="pill">{t.workshopKicker}</span>
         <h2>{t.workshopTitle}</h2>
         <p>{t.workshopText}</p>
-        <a class="btn bp" href={notify}>{t.workshopCta}</a>
+        <a class="btn bp" href={notify} target="_blank" rel="noopener">{t.workshopCta}</a>
       </div>
       <ul>
         {t.workshopItems.map((item) => (

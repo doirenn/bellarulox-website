@@ -1,6 +1,7 @@
 
     const CONFIG = {
       whatsappNumber: "593984424836",
+      whatsappUrl: "https://wa.me/message/I6J7NRND3L7DB1",
       contactEmail: "marianm@bellarulox.com",
       submitEndpoint: "",
       guiaUrl: "",
@@ -347,12 +348,14 @@
       }
 
       const defaultWaMsg = encodeURIComponent("Hola Marian, vi el Protocolo de Uso Seguro y me gustaría que me ayudes con mi WhatsApp. Entiendo que nadie puede asegurar que WhatsApp no limite o bloquee una cuenta.");
-      document.getElementById('btn-wa-contacto').href = `https://wa.me/${CONFIG.whatsappNumber}?text=${defaultWaMsg}`;
+      document.getElementById('btn-wa-contacto').href = CONFIG.whatsappUrl;
+      document.getElementById('btn-wa-contacto').rel = 'noopener';
 
       document.querySelectorAll('.btn-wa-service').forEach(btn => {
         const sName = btn.getAttribute('data-service');
         const msg = encodeURIComponent(`Hola Marian, hice el test y me interesa ${sName}. Entiendo que nadie puede asegurar que WhatsApp no limite una cuenta.`);
-        btn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+        btn.href = CONFIG.whatsappUrl;
+        btn.rel = 'noopener';
       });
 
       document.getElementById('btn-buy-kit').href = CONFIG.gumroadUrl || '#';
@@ -822,7 +825,7 @@
                   return `<a href="${b.href}" class="btn btn-secondary btn-small">${b.text}</a>`;
                 } else {
                   const waMsg = encodeURIComponent(`Hola Marian, hice el test y me interesa ${b.service}. Entiendo que nadie puede asegurar que WhatsApp no limite una cuenta.`);
-                  return `<a href="https://wa.me/${CONFIG.whatsappNumber}?text=${waMsg}" target="_blank" class="btn btn-primary btn-small">${b.text}</a>`;
+                  return `<a href="${CONFIG.whatsappUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-small">${b.text}</a>`;
                 }
               }).join('')}
               <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Telegram</a>
@@ -848,7 +851,7 @@
           </div>
 
           <div class="no-print offer-actions offer-actions-stack">
-            <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${waResultMsg}" target="_blank" class="btn btn-primary btn-small">Enviar mi resultado a Marian por WhatsApp</a>
+            <a href="${CONFIG.whatsappUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-small">Enviar mi resultado a Marian por WhatsApp</a>
             <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Enviar por Telegram</a>
             <a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Escribir por Instagram</a>
             <button type="button" class="btn btn-outline btn-small" id="btn-restart-test">Repetir el test</button>
@@ -912,7 +915,8 @@
 
           const waBtn = document.getElementById('btn-wa-bloqueo');
           const msg = encodeURIComponent(`Hola Marian, mi WhatsApp está bloqueado y quiero acompañamiento con la solicitud de revisión. Aviso que veo: ${found.optText}. Entiendo que nadie puede asegurar que WhatsApp lo reactive.`);
-          waBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+          waBtn.href = CONFIG.whatsappUrl;
+          waBtn.rel = 'noopener';
         });
       });
     }

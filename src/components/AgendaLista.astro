@@ -60,7 +60,7 @@ const cupos = typeof agenda.cuposRestantes === 'number' ? agenda.cuposRestantes 
         return;
       }
       var texto = 'Hola Marian, quiero un espacio en tu agenda ' + form.dataset.periodo + '. Nombre: ' + nombre + '. Negocio: ' + negocio + '. Correo: ' + correo + '. WhatsApp: ' + whatsapp + '. Quiero resolver: ' + quiero;
-      var url = 'https://wa.me/593984424836?text=' + encodeURIComponent(texto);
+      var url = form.dataset.wa || 'https://wa.me/message/I6J7NRND3L7DB1';
       msg.hidden = false;
       msg.className = 'form-msg ok';
       msg.textContent = 'Se abre WhatsApp con tus datos para que me los envíes.';

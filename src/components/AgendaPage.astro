@@ -1,14 +1,14 @@
 ---
-import { BOOKING_URL } from '../data/site';
+import { BOOKING_URL, WORKSHOP_WAITLIST_URL } from '../data/site';
 import { agendaOf } from '../i18n/agenda';
-import { contactoPath, type Locale } from '../i18n/ui';
+import type { Locale } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = agendaOf(locale);
-const notify = contactoPath(locale, 'taller');
+const notify = WORKSHOP_WAITLIST_URL;
 ---
 
 <section class="ag-hero">
@@ -72,7 +72,7 @@ const notify = contactoPath(locale, 'taller');
           <span class="pill">{t.workshops}</span>
           <h3>{t.learnTitle}</h3>
           <p>{t.learnText}</p>
-          <a class="btn" href={notify}>{t.learnCta}</a>
+          <a class="btn" href={notify} target="_blank" rel="noopener">{t.learnCta}</a>
         </article>
       </aside>
     </div>
