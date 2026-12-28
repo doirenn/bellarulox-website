@@ -48,10 +48,8 @@ body.page-c .rib .b{background:#F43B86;color:#0B0B0F;transform:rotate(1.6deg);to
 body.page-c .rib i{width:14px;height:14px;border-radius:50%;background:#D4AF37;display:inline-block}
 body.page-c .rib .b i{background:#0B0B0F}
 body.page-c .prob-c{background:#fff;padding:110px 0;color:#1A1224}
-body.page-c .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-body.page-c .card{background:#F8F4E6;border-radius:32px;padding:28px;border:2px solid transparent;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
-body.page-c .card:nth-child(1),body.page-c .card:nth-child(2),body.page-c .card:nth-child(3){grid-column:span 2}
-body.page-c .card:nth-child(4),body.page-c .card:nth-child(5){grid-column:span 3}
+body.page-c .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+body.page-c .card{background:#F8F4E6;border-radius:32px;padding:28px;border:2px solid transparent;min-width:0;height:100%;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
 body.page-c .badge{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;margin-bottom:16px}
 body.page-c .badge img{width:30px;height:30px;margin:0}
 body.page-c .card:nth-child(odd) .badge{background:#D4AF37}
@@ -148,7 +146,8 @@ body.page-c .copy{margin-top:40px;display:flex;justify-content:space-between;gap
   body.page-c .c-links,body.page-c .c-bar .bp{display:none}
   body.page-c .c-burger{display:flex}
   body.page-c .c-links.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:12px;right:12px;background:#fff;border-radius:24px;padding:16px 20px;box-shadow:0 18px 40px -20px rgba(75,0,130,.4);z-index:20}
-  body.page-c .hero .wrap,body.page-c .about .wrap,body.page-c .offg,body.page-c .cg,body.page-c .steps,body.page-c .four,body.page-c .cards,body.page-c .info{grid-template-columns:minmax(0,1fr)}
+  body.page-c .hero .wrap,body.page-c .about .wrap,body.page-c .offg,body.page-c .cg,body.page-c .steps,body.page-c .four,body.page-c .info{grid-template-columns:minmax(0,1fr)}
+  body.page-c .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   body.page-c .of h3{padding-right:108px}
   body.page-c .off,body.page-c .talkw{overflow-x:clip}
   body.page-c .card,body.page-c .fc:nth-child(even),body.page-c .st:nth-child(even){grid-column:auto;margin-top:0}
@@ -278,5 +277,7 @@ body.page-c .ic.tal .btn{width:100%;background:#0B0B0F;color:#fff;box-shadow:non
   body.page-c .hero h1{font-size:36px}
   body.page-c .ag-main h2{padding-right:96px}
   body.page-c .ds{width:88px;height:88px;font-size:16px;right:12px;top:12px}
+  body.page-c .cards{grid-template-columns:minmax(0,1fr)}
+  body.page-c .card{padding:22px}
 }
 
