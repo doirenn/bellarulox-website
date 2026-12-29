@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '../i18n/ui';
+import { AGENDA_FORM_ENDPOINT } from '../data/site';
 
 interface Props {
   locale: Locale;
@@ -29,6 +30,23 @@ const intros: Record<string, string> = es
       prensa: 'If this is press, name the outlet and the date.',
       taller: 'Leave your email and I will tell you when the next workshop edition opens.',
     };
+const textos = es
+  ? {
+      saved: 'Gracias. Recibí tu mensaje y te responderé pronto.',
+      preview: 'No se pudo enviar tu mensaje. Escríbeme a marianm@bellarulox.com.',
+      error: 'No se pudo enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo. Si el problema sigue, escríbeme a marianm@bellarulox.com.',
+      sending: 'Enviando…',
+      hp: 'Deja este campo vacío',
+      privacy: 'Cómo cuido tus datos',
+    }
+  : {
+      saved: 'Thank you. I received your message and will reply soon.',
+      preview: 'Your message could not be sent. Write to me at marianm@bellarulox.com.',
+      error: 'Your message could not be sent. Check your connection and try again. If the problem continues, write to me at marianm@bellarulox.com.',
+      sending: 'Sending…',
+      hp: 'Leave this field empty',
+      privacy: '',
+    };
 ---
 
 <section class="phero">
@@ -36,34 +54,46 @@ const intros: Record<string, string> = es
     <span class="eyebrow">{es ? 'Otros temas' : 'Other topics'}</span>
     <h1>{es ? 'Escríbeme' : 'Write to me'}</h1>
     <p class="lead" id="flow-intro">{intros.otro}</p>
-    <form class="form" id="flow-form" data-mode="contacto" novalidate>
+    <form class="form" id="flow-form" data-mode="contacto" method="post" action={AGENDA_FORM_ENDPOINT || undefined} data-endpoint={AGENDA_FORM_ENDPOINT} novalidate>
       <label class="sr-only" for="servicio">{es ? 'Tema' : 'Topic'}</label>
       <select class="field" id="servicio" name="servicio">
         {contactServices.map((item) => <option value={item.id}>{es ? item.es : item.en}</option>)}
       </select>
       <label class="sr-only" for="nombre">{es ? 'Nombre' : 'Name'}</label>
-      <input class="field" id="nombre" name="nombre" type="text" required placeholder={es ? 'Tu nombre' : 'Your name'} />
+      <input class="field" id="nombre" name="nombre" type="text" required maxlength="120" placeholder={es ? 'Tu nombre' : 'Your name'} />
       <label class="sr-only" for="correo">{es ? 'Correo' : 'Email'}</label>
-      <input class="field" id="correo" name="correo" type="email" required placeholder={es ? 'Tu correo' : 'Your email'} />
+      <input class="field" id="correo" name="correo" type="email" required maxlength="160" placeholder={es ? 'Tu correo' : 'Your email'} />
       <label class="sr-only" for="mensaje">{es ? 'Mensaje' : 'Message'}</label>
-      <textarea class="field" id="mensaje" name="mensaje" required placeholder={es ? 'Tu mensaje' : 'Your message'}></textarea>
-      <button class="btn btn-primary" type="submit">{es ? 'Enviar' : 'Send'}</button>
+      <textarea class="field" id="mensaje" name="mensaje" required maxlength="3000" placeholder={es ? 'Tu mensaje' : 'Your message'}></textarea>
+      <div class="trampa" aria-hidden="true">
+        <label for="flow-sitio-web">{textos.hp}</label>
+        <input id="flow-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button class="btn btn-primary" type="submit" id="flow-enviar" data-sending={textos.sending}>{es ? 'Enviar' : 'Send'}</button>
       <p class="form-msg" id="flow-msg" role="status" hidden></p>
     </form>
-    <p class="hint">
-      {es
-        ? 'El formulario ya está en la página. Todavía no guarda el mensaje.'
-        : 'The form is on the page. It does not save the message yet.'}
-    </p>
+    {es && (
+      <p class="hint">
+        Tus datos se usan solo para responderte. <a href="/privacidad/">{textos.privacy}</a>.
+      </p>
+    )}
   </div>
 </section>
-<script is:inline define:vars={{ intros, saved: es ? 'Esto es una prueba de la pantalla. El envío todavía no se guarda.' : 'This is a screen test. Nothing is saved yet.' }}>
+
+<style>
+  .form { position: relative; }
+  .trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .hint a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+</style>
+
+<script is:inline define:vars={{ intros, textos, locale }}>
   (function () {
     var form = document.getElementById('flow-form');
     var intro = document.getElementById('flow-intro');
     var select = document.getElementById('servicio');
     var msg = document.getElementById('flow-msg');
-    if (!form || !select || !intro || !msg) return;
+    var boton = document.getElementById('flow-enviar');
+    if (!form || !select || !intro || !msg || !boton) return;
     var params = new URLSearchParams(window.location.search);
     var asked = params.get('servicio');
     if (asked && select.querySelector('option[value="' + asked + '"]')) select.value = asked;
@@ -72,15 +102,60 @@ const intros: Record<string, string> = es
     }
     select.addEventListener('change', paint);
     paint();
+
+    function aviso(texto, tipo) {
+      msg.hidden = false;
+      msg.className = 'form-msg ' + tipo;
+      msg.textContent = texto;
+    }
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      msg.hidden = false;
-      msg.className = 'form-msg ok';
-      msg.textContent = saved;
+      var datos = new FormData(form);
+      if ((datos.get('sitio_web') || '').toString().trim() !== '') {
+        aviso(textos.saved, 'ok');
+        return;
+      }
+      var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+      if (!endpoint) {
+        aviso(textos.preview, 'error');
+        return;
+      }
+      var cuerpo = {
+        formulario: 'contacto',
+        idioma: locale,
+        servicio: (datos.get('servicio') || '').toString(),
+        nombre: (datos.get('nombre') || '').toString().trim(),
+        correo: (datos.get('correo') || '').toString().trim(),
+        mensaje: (datos.get('mensaje') || '').toString().trim(),
+        sitio_web: '',
+        pagina: window.location.href
+      };
+      var etiqueta = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = textos.sending;
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(cuerpo)
+      })
+        .then(function () {
+          aviso(textos.saved, 'ok');
+          form.reset();
+          paint();
+        })
+        .catch(function () {
+          aviso(textos.error, 'err');
+        })
+        .finally(function () {
+          boton.disabled = false;
+          boton.textContent = etiqueta;
+        });
     });
   })();
 </script>

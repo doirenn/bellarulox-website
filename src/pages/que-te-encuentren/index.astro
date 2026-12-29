@@ -1,91 +1,64 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PriceTable from '../../components/PriceTable.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { SITIOS_URL } from '../../data/site';
+import TemaHero from '../../components/TemaHero.astro';
+import TemaTarjetas from '../../components/TemaTarjetas.astro';
+import ServiciosActuales from '../../components/ServiciosActuales.astro';
+import '../../styles/tema.css';
 
-const title = 'Webs y Google Business en Manta | Marian Montilla · Bellarulox';
-const description =
-  'Si alguien busca lo que haces en Manta y no te encuentra, se va con el primero que aparece. Web, Google Business y SEO local.';
+const title = "Presencia en Google y consultas de nuevos clientes | Bellarulox";
+const description = "Revisa la información de tu negocio en internet y organiza las consultas que recibes de nuevos clientes.";
+
+const temas = [
+  { title: 'Información clara de tu negocio', text: 'Publica tus servicios, horario, ubicación y formas de contacto, y comprueba que sean los mismos en todos los lugares donde apareces.' },
+  { title: 'Tu ficha de Google Business', text: 'Revisa la dirección, el teléfono, el horario, las fotos y el enlace que usas para recibir consultas o citas.' },
+  { title: 'Las palabras que usan tus clientes', text: 'Describe lo que ofreces con las palabras que usaría una persona al buscar tu servicio en tu ciudad.' },
+  { title: 'Consultas de nuevos clientes', text: 'Define quién atiende cada consulta, dónde se registra y cuándo se hace seguimiento, para que los mensajes de distintos canales no se pierdan.' },
+];
+const tipos = ['Médicos', 'Psicólogos', 'Dentistas', 'Ópticas', 'Nutricionistas', 'Spas', 'Salones', 'Restaurantes', 'Tiendas', 'Negocios de servicios'];
+const faq = [
+  { q: '¿Es suficiente con estar en redes sociales?', a: 'También conviene revisar qué encuentra una persona cuando busca tu negocio en Google. Tu ficha y tu web pueden reunir la información básica para contactarte.' },
+  { q: '¿Dónde registro las consultas que recibo?', a: 'Puedes usar una hoja de cálculo o un sistema de clientes. Lo importante es que tu equipo sepa dónde anotar cada consulta y qué respuesta está pendiente.' },
+  { q: '¿Cómo elijo el servicio que necesito?', a: 'En la llamada «Hablemos de tu negocio» nos conocemos y vemos si puedo ayudarte y cuál de mis servicios encaja.' },
+];
 ---
 
-<Base title={title} description={description} path="/que-te-encuentren/">
-  <section class="phero">
+<Base title={title} description={description} path="/que-te-encuentren/" look="c">
+  <TemaHero nombre="Que te encuentren" kicker="¿Te suena?" cita="Te busqué en Google y no apareces." texto="O tu ficha tiene años, cero reseñas y un horario que ya no es. Muchos negocios no saben que les pasa hasta que alguien se los muestra.">
+    <Fragment slot="etiqueta">Que te encuentren</Fragment>
+    <Fragment slot="titulo">Que te encuentren cuando te <span class="mark">buscan</span></Fragment>
+    <Fragment slot="lead">Si alguien busca lo que haces y no encuentra información clara, puede irse con otro negocio. Mantener tus datos al día y responder las consultas con orden facilita ese primer contacto.</Fragment>
+  </TemaHero>
+
+  <section class="tema-para">
     <div class="wrap">
+      <div class="head">
+        <span class="pill">Para quién</span>
+        <h2>¿Es para tu negocio?</h2>
+      </div>
+      <div class="tema-chips">
+        {tipos.map((t) => <span>{t}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <TemaTarjetas kicker="Tu presencia" title="Qué puedes revisar" items={temas} />
+
+  <section class="faq-c">
+    <div class="wrap faq-wrap">
       <div>
-        <p class="crumb"><a href="/">Inicio</a> &nbsp;/&nbsp; <b>Que te encuentren</b></p>
-        <span class="eyebrow">Frente I · Manta y Ecuador</span>
-        <h1>Que te encuentren cuando te <span class="mark">buscan</span></h1>
-        <p class="lead">Si alguien busca lo que haces en Manta y no te encuentra, se va con el primero que aparece. Hagamos que ese primero seas tú.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="/agenda/">Agenda una llamada</a>
-          <a class="btn btn-ghost" href={SITIOS_URL} target="_blank" rel="noopener noreferrer">Ver estilos y paquetes</a>
-        </div>
+        <span class="pill">Preguntas</span>
+        <h2>Preguntas frecuentes</h2>
       </div>
-      <div class="suena">
-        <img src="/assets/ojo_mistico_dorado.svg" alt="" />
-        <small>¿Te suena?</small>
-        <q>Te busqué en Google y no apareces.</q>
-        <p>O tu ficha tiene años, cero reseñas y un horario que ya no es. Muchos negocios no saben que les pasa hasta que alguien se los muestra.</p>
+      <div class="faq">
+        {faq.map((f, i) => (
+          <details open={i === 0 ? true : undefined}>
+            <summary>{f.q}</summary>
+            <div class="ans">{f.a}</div>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="light">
-    <div class="wrap para">
-      <div><span class="eyebrow">Para quién</span><h2 style="margin-top:18px">¿Es para tu negocio?</h2></div>
-      <div class="chips">
-        <span>Médicos</span><span>Psicólogos</span><span>Dentistas</span><span>Ópticas</span><span>Nutricionistas</span><span>Spas</span><span>Salones</span><span>Restaurantes</span><span>Tiendas</span><span>Negocios de servicios</span>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">El servicio</span><h2>Qué incluye</h2></div>
-      <div class="incluye">
-        <div class="inc"><img src="/assets/estrella_ocho_puntas_dorado.svg" alt="" /><h3>Web de una página con tu dominio</h3><p>Tus servicios, horario, ubicación y botones de WhatsApp. También puede funcionar como catálogo para recibir pedidos, reservas o citas.</p></div>
-        <div class="inc"><img src="/assets/llave_dorado.svg" alt="" /><h3>Google Business configurado</h3><p>Ficha creada o mejorada con dirección, teléfono, horario, fotos y el link para agendar.</p></div>
-        <div class="inc"><img src="/assets/ojo_mistico_dorado.svg" alt="" /><h3>SEO local</h3><p>Que tu web y tu ficha usen las palabras con las que te buscan en tu ciudad.</p></div>
-        <div class="inc"><img src="/assets/vela_dorado.svg" alt="" /><h3>Video y fotos, en alianza con Germán</h3><p>Recorrido por tu local, fotos y tomas de apoyo (b-roll) para tu web y tu ficha.</p><span class="opt">Opcional · Cotizar</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="light">
-    <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Precios</span><h2>Ecuador, precio de lista</h2></div>
-      <PriceTable
-        headers={['Servicio', 'Precio', 'Renovación anual']}
-        rows={[
-          { title: 'Web Esencial', price: 'A consultar', renewal: 'A consultar' },
-          { title: 'Web Profesional', detail: 'Con formulario que envía la solicitud completa a WhatsApp', price: 'A consultar', renewal: 'A consultar' },
-          { title: 'Web Negocio', detail: 'Catálogo, Google Maps y QR', price: 'A consultar', renewal: 'A consultar' },
-          { title: 'Revisión de tu negocio', detail: 'Diagnóstico + plan', price: 'A consultar', pending: true, renewal: 'No aplica' },
-          { title: 'Google Business', detail: 'Creación o mejora', price: 'A consultar', renewal: 'No aplica' },
-          { title: 'Combo Presencia local', detail: 'Web + Google Business + WhatsApp', price: 'A consultar', combo: true, renewal: 'No aplica' },
-          { title: 'Blogs para tu web', detail: 'Opcional, mínimo 4 artículos al mes', price: 'A consultar', pending: true, renewal: 'No aplica' },
-          { title: 'Video y fotos con Germán', price: 'Cotizar', renewal: 'No aplica' },
-        ]}
-      />
-      <p class="nota">Los cambios fuera del paquete y el dominio se cotizan aparte. El dominio queda a tu nombre.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="/agenda/">Agenda una llamada</a>
-        <a class="btn btn-outline-dark" href={SITIOS_URL} target="_blank" rel="noopener noreferrer">Ver estilos y paquetes en Sitios Bellarulox</a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap faq">
-      <div><span class="eyebrow">FAQ</span><h2 style="margin-top:18px">Preguntas frecuentes</h2></div>
-      <div>
-        <div class="q"><h3>¿Ya tengo Instagram, para qué una web?</h3><p>Porque quien no te conoce te busca en Google, y tu web y tu ficha son tuyas: no dependen del algoritmo.</p></div>
-        <div class="q"><h3>¿Me van a llegar clientes solo con la web?</h3><p>La web hace que quien ya te busca confíe y te escriba fácil, y te pone donde hoy no estás, como Google Maps. Funciona mejor si la compartes en todos lados.</p></div>
-        <div class="q"><h3>¿Hacen planes de publicaciones para Google Business?</h3><p>No. Configuro tu ficha para que te encuentren y te agenden.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <CtaBand />
+  <ServiciosActuales intro="Si recibes consultas por varios canales, estos servicios te ayudan a ordenar cómo las recibes, registras y atiendes." />
 </Base>

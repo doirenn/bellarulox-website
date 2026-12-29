@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FlowForm from '../../components/FlowForm.astro';
+import ContactoDirecto from '../../components/ContactoDirecto.astro';
+import { MOSTRAR_FORMULARIOS } from '../../data/site';
 ---
-<Base title="Escríbeme | Bellarulox" description="Formulario para podcast, colaboraciones o prensa. Sin agenda." path="/contacto/">
-  <FlowForm locale="es" mode="contacto" />
+<Base title="Escríbeme | Bellarulox" description="Escríbeme por correo o WhatsApp sobre el podcast, colaboraciones o prensa." path="/contacto/" look={MOSTRAR_FORMULARIOS ? undefined : 'c'}>
+  {MOSTRAR_FORMULARIOS ? <FlowForm locale="es" mode="contacto" /> : <ContactoDirecto locale="es" />}
 </Base>

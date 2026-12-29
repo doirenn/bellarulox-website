@@ -1,0 +1,103 @@
+---
+import Legal from '../../components/Legal.astro';
+import { MOSTRAR_FORMULARIOS, WHATSAPP_URL } from '../../data/site';
+---
+<Legal
+  tipo="privacidad"
+  titulo="Política de privacidad"
+  descripcion="Aquí te cuento, de forma sencilla, qué datos recibo cuando agendas «Hablemos de tu negocio» o me escribes, y cómo los cuido."
+>
+  <section>
+    <h2>Quién cuida tus datos</h2>
+    <ul>
+      <li>La responsable de tus datos es <strong>Marian Montilla</strong>, con la marca <strong>Bellarulox</strong>, en Manta, Ecuador.</li>
+      <li>Tus datos se tratan según la <strong>Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP)</strong>.</li>
+      <li>Para cualquier tema sobre tus datos, escríbeme a <a href="mailto:marianm@bellarulox.com">marianm@bellarulox.com</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Qué datos te pido</h2>
+{MOSTRAR_FORMULARIOS ? (
+<>
+    <p>En el formulario de <a href="/agenda/">Agenda</a> te pido:</p>
+    <ul>
+      <li><strong>Nombre.</strong></li>
+      <li><strong>Correo.</strong></li>
+      <li><strong>WhatsApp</strong> (opcional).</li>
+      <li><strong>¿Ya tomaste un taller conmigo?</strong> Si respondes que sí, también te pregunto <strong>¿Cuál?</strong></li>
+      <li><strong>¿A qué se dedica tu negocio?</strong> Es decir, el giro de tu negocio y el tipo de cliente que atiendes.</li>
+      <li><strong>¿Qué necesitas?</strong> Un espacio para escribir con tus palabras lo que necesitas.</li>
+      <li><strong>Enlaces a tus redes sociales o web</strong> (opcional).</li>
+    </ul>
+</>
+) : (
+<>
+    <p>Cuando reservas desde <a href="/agenda/">Agenda</a>, los datos de tu reserva se gestionan a través de <strong>Google Calendar</strong>. Google Calendar recibe los datos que escribes en su calendario para agendar la llamada.</p>
+    <p>Uso esos datos para organizar y realizar la llamada. Si necesitas cancelar o cambiar el horario, avísame con <strong>al menos 24 horas de anticipación</strong> escribiendo a <a href="mailto:marianm@bellarulox.com">marianm@bellarulox.com</a>.</p>
+</>
+)}
+  </section>
+
+  <section>
+    <h2>Para qué uso tus datos</h2>
+    <ul>
+      <li>Para preparar y realizar la llamada <strong>«Hablemos de tu negocio»</strong>, de 30 minutos por Google Meet, en la que nos conocemos, entiendo tu negocio y vemos si puedo ayudarte y cuál de mis servicios encaja.</li>
+      <li>Para responderte.</li>
+      <li>El día y la hora de la llamada se agendan con <strong>Google Calendar</strong>.</li>
+    </ul>
+  </section>
+
+  <section id="contacto">
+    <h2>Si me escribes desde Contacto</h2>
+{MOSTRAR_FORMULARIOS ? (
+<>
+    <p>En el formulario de <a href="/contacto/">Contacto</a>, para otros temas como el podcast, colaboraciones, prensa o avisos de taller, te pido:</p>
+    <ul>
+      <li><strong>Tema</strong> sobre el que me escribes.</li>
+      <li><strong>Nombre.</strong></li>
+      <li><strong>Correo.</strong></li>
+      <li><strong>Mensaje.</strong></li>
+    </ul>
+</>
+) : (
+    <p>Desde <a href="/contacto/">Contacto</a> puedes escribirme por <a href="mailto:marianm@bellarulox.com">correo a marianm@bellarulox.com</a> o por <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a> sobre otros temas, como el podcast, colaboraciones, prensa o avisos de taller. Recibo los datos que me compartes en esos mensajes.</p>
+)}
+    <ul>
+      <li>Uso estos datos solo para <strong>responder tu mensaje</strong>.</li>
+      <li>Los cuido igual que los datos de quienes agendan una llamada: <strong>no los vendo</strong> y, si uso herramientas de inteligencia artificial, siempre es con <strong>revisión humana</strong>.</li>
+      <li>Los guardo durante <strong>1 año</strong>.</li>
+      <li>Si quieres consultar, corregir o eliminar tus datos, escríbeme a <a href="mailto:marianm@bellarulox.com">marianm@bellarulox.com</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cómo cuido tus datos</h2>
+    <ul>
+      <li><strong>No vendo tus datos.</strong></li>
+      <li>Uso herramientas de inteligencia artificial, siempre con <strong>revisión humana</strong>.</li>
+      <li>Para agendar y hacer la llamada uso Google Calendar y Google Meet.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cuánto tiempo guardo tus datos</h2>
+    <ul>
+      <li>Guardo los datos de las personas que agendan una llamada durante <strong>1 año</strong>.</li>
+      <li>Los mensajes que recibo desde Contacto también se guardan durante <strong>1 año</strong>.</li>
+      <li>Si antes quieres pedir que los elimine, puedes escribirme al correo de esta página.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tus derechos</h2>
+    <ul>
+      <li><strong>Acceso:</strong> saber qué datos tuyos tengo.</li>
+      <li><strong>Rectificación:</strong> corregir datos que estén mal o incompletos.</li>
+      <li><strong>Eliminación:</strong> pedir que borre tus datos.</li>
+      <li><strong>Oposición:</strong> pedir que deje de usar tus datos.</li>
+      <li><strong>Portabilidad:</strong> pedir una copia de tus datos para llevarlos a otro servicio.</li>
+    </ul>
+    <p>Para ejercer cualquiera de estos derechos, escribe a <a href="mailto:marianm@bellarulox.com">marianm@bellarulox.com</a> e indícame qué quieres hacer.</p>
+  </section>
+</Legal>

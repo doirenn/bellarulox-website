@@ -1,0 +1,57 @@
+/* Páginas de tema (operaciones, aprende, mensajes y citas, que te encuentren), con el estilo aprobado del Home. */
+body.page-c .tema-hero { padding: 56px 0 70px; }
+body.page-c .tema-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; }
+body.page-c .tema-migas { font-size: 14px; font-weight: 600; color: #4B0082; margin-bottom: 22px; }
+body.page-c .tema-migas a { text-decoration: underline; text-underline-offset: 3px; }
+body.page-c .tema-migas b { font-weight: 700; }
+body.page-c .tema-hero h1 { font-size: clamp(44px, 5.2vw, 72px); margin: 22px 0 24px; color: #1A1224; }
+body.page-c .tema-hero .lede { font-size: 21px; }
+body.page-c .tema-acciones { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+body.page-c .tema-nota { background: #FBE9A6; border-radius: 40px; padding: 44px 40px; box-shadow: 12px 12px 0 #4B0082; margin-right: 12px; }
+body.page-c .tema-nota-lila { background: #EBDDFA; }
+body.page-c .tema-nota-tag { display: inline-block; font: 800 13px Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; background: #0B0B0F; color: #fff; padding: 8px 14px; border-radius: 99px; margin-bottom: 18px; }
+body.page-c .tema-nota-cita { font: 800 clamp(26px, 2.6vw, 34px)/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; color: #1A1224; margin-bottom: 16px; }
+body.page-c .tema-nota p:not(.tema-nota-cita) { font-size: 17px; font-weight: 500; color: #1A1224; }
+
+body.page-c .tema-tarjetas { padding: 100px 0; }
+body.page-c .tema-tarjetas-crema { background: #F8F4E6; }
+body.page-c .tema-tarjetas-crema .card { background: #fff; }
+body.page-c .tema-tarjetas .cards.tema-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.page-c .tema-tarjetas .card h3 { font-size: 26px; margin-bottom: 12px; color: #1A1224; text-align: left; }
+body.page-c .tema-tarjetas .card p { font-size: 17px; }
+body.page-c .tema-enlace { display: inline-block; margin-top: 18px; font-weight: 800; color: #4B0082; text-decoration: underline; text-underline-offset: 4px; }
+body.page-c .tema-tarjetas .head { margin-bottom: 48px; }
+
+body.page-c .tema-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+body.page-c .tema-chips span, body.page-c .tema-chips a { background: #fff; border: 2px solid #4B0082; color: #4B0082; border-radius: 99px; padding: 10px 20px; font-size: 15px; font-weight: 700; }
+body.page-c .tema-chips a:hover { background: #EBDDFA; }
+body.page-c .tema-para { padding: 90px 0; background: #EBDDFA; }
+
+body.page-c .serv-contrata { margin: -36px auto 40px; text-align: center; color: #F8F4E6; font-size: 18px; font-weight: 700; }
+body.page-c #servicios .three { align-items: stretch; }
+body.page-c #servicios .fc.serv, body.page-c #servicios .fc.serv:nth-child(even) { margin: 0; padding: 36px 30px; min-height: 280px; gap: 20px; }
+body.page-c #servicios .fc.serv h3 { font-size: 32px; line-height: 1.1; color: #111; }
+body.page-c #servicios .fc.serv .serv-texto { font-size: 19px; line-height: 1.6; color: #111; }
+body.page-c #servicios a.btn.bf { background: #F43B86; color: #17121D; }
+body.page-c .tema-extra { margin-top: 36px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+body.page-c .tema-extra p { color: #F8F4E6; font-weight: 600; max-width: 760px; }
+body.page-c .tema-extra .btn { background: #fff; color: #4B0082; }
+
+@media (max-width: 980px) {
+  body.page-c .tema-hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  body.page-c .tema-tarjetas .cards.tema-dos { grid-template-columns: minmax(0, 1fr); }
+  body.page-c #servicios .three { grid-template-rows: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  body.page-c .tema-hero { padding: 36px 0 48px; }
+  body.page-c .tema-hero h1 { font-size: 40px; }
+  body.page-c .tema-hero .lede { font-size: 18px; }
+  body.page-c .tema-nota { padding: 30px 24px; border-radius: 28px; box-shadow: 7px 7px 0 #4B0082; margin-right: 7px; }
+  body.page-c .tema-tarjetas { padding: 64px 0; }
+  body.page-c .tema-para { padding: 60px 0; }
+  body.page-c .serv-contrata { margin: -36px auto 28px; font-size: 16px; }
+  body.page-c #servicios .fc.serv, body.page-c #servicios .fc.serv:nth-child(even) { padding: 28px 24px; min-height: 0; }
+  body.page-c #servicios .fc.serv h3 { font-size: 28px; }
+}
+
+body.page-c .tema-enlace { white-space: nowrap; }

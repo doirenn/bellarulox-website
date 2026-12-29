@@ -1,0 +1,46 @@
+---
+import type { Locale } from '../i18n/ui';
+import { EMAIL, WHATSAPP_URL } from '../data/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const es = locale === 'es';
+---
+<section class="ag-hero">
+  <div class="wrap">
+    <span class="pill">{es ? 'Otros temas' : 'Other topics'}</span>
+    <h1>{es ? 'Escríbeme' : 'Write to me'}</h1>
+    <p class="lede">{es ? 'Escríbeme si no es para contratar un servicio.' : 'Write if this is not about booking a service.'}</p>
+  </div>
+</section>
+<section class="ag">
+  <div class="wrap">
+    <div class="contacto-directo">
+      <article class="cd-card cd-amarillo">
+        <h2>{es ? 'Correo' : 'Email'}</h2>
+        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <a class="btn bp" href={`mailto:${EMAIL}`}>{es ? 'Enviar un correo' : 'Send an email'}</a>
+      </article>
+      <article class="cd-card cd-lila">
+        <h2>WhatsApp</h2>
+        <p>{es ? 'Puedes escribirme directamente por WhatsApp.' : 'You can write to me directly on WhatsApp.'}</p>
+        <a class="btn bp" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{es ? 'Escribir por WhatsApp' : 'Write on WhatsApp'}</a>
+      </article>
+    </div>
+    {es && <p class="cd-privacidad"><a href="/privacidad/">Cómo cuido tus datos</a></p>}
+  </div>
+</section>
+<style>
+  .contacto-directo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
+  .cd-card { border: 3px solid #4B0082; box-shadow: 10px 10px 0 #4B0082; border-radius: 36px; padding: 44px 36px; color: #111; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .cd-amarillo { background: #FBE9A6; }
+  .cd-lila { background: #EBDDFA; }
+  body.page-c .cd-card h2 { color: #1A1224; font-size: clamp(30px, 3vw, 40px); margin: 0; }
+  body.page-c .cd-card p { color: #111; font-size: 18px; overflow-wrap: anywhere; margin: 0; }
+  .cd-card .btn { margin-top: auto; }
+  body.page-c .cd-privacidad { text-align: center; margin-top: 44px; font-weight: 700; color: #4B0082; }
+  .cd-privacidad a { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) {
+    .contacto-directo { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .cd-card { padding: 30px 24px; border-radius: 28px; box-shadow: 7px 7px 0 #4B0082; }
+  }
+</style>

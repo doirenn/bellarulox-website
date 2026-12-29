@@ -88,22 +88,18 @@ const motto = t.motto.join(' ');
         <h2>{t.servicesTitle}</h2>
         <p>{t.servicesLead}</p>
       </div>
+      <p class="serv-contrata">{t.servicesHire}</p>
       <div class="three">
         {t.services.map((item) => (
           <article class="fc serv">
-            <div class="top"><span class="rn">{item.n}</span></div>
             <h3>{item.title}</h3>
-            <p class="who"><b>{t.forWhom}</b>{item.who}</p>
-            <ul>
-              {item.items.map((line) => <li>{line}</li>)}
-            </ul>
-            <p class="keep"><b>{t.youKeep}</b>{item.keep}</p>
+            <p class="serv-texto">{item.text}</p>
           </article>
         ))}
       </div>
       <p class="serv-nota">{t.servicesNote}</p>
       <div class="acts" style="margin-top:36px">
-        <a class="btn bp" href={book}>{t.cta}</a>
+        <a class="btn bf" href={book}>{t.cta}</a>
       </div>
     </div>
   </section>
@@ -116,10 +112,9 @@ const motto = t.motto.join(' ');
       <h2>{t.workTitle}</h2>
       <p>{t.workLead}</p>
     </div>
-    <div class="steps">
+    <div class="steps trabajo-tres">
       {t.steps.map((step) => (
         <article class="st">
-          <div class="num">{step.n}</div>
           <h3>{step.t}</h3>
           <p>{step.d}</p>
           {'tags' in step && step.tags && (
@@ -138,7 +133,7 @@ const motto = t.motto.join(' ');
         <span class="pill">{t.workshopKicker}</span>
         <h2>{t.workshopTitle}</h2>
         <p>{t.workshopText}</p>
-        <a class="btn bp" href={notify} target="_blank" rel="noopener">{t.workshopCta}</a>
+        <a class="btn bf" href={notify} target="_blank" rel="noopener">{t.workshopCta}</a>
       </div>
       <ul>
         {t.workshopItems.map((item) => (
@@ -198,3 +193,50 @@ const motto = t.motto.join(' ');
     <p class="talk-mail"><a href="mailto:marianm@bellarulox.com">{t.talkMail}</a></p>
   </section>
 </div>
+
+<style is:global>
+  body.page-c .serv-contrata {
+    margin: -36px auto 40px;
+    text-align: center;
+    color: #F8F4E6;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  body.page-c #servicios .three { align-items: stretch; }
+  body.page-c #servicios .fc.serv,
+  body.page-c #servicios .fc.serv:nth-child(even) {
+    margin: 0;
+    padding: 36px 30px;
+    min-height: 280px;
+    gap: 20px;
+  }
+  body.page-c #servicios .fc.serv h3 { font-size: 32px; line-height: 1.1; color: #111; }
+  body.page-c #servicios .fc.serv .serv-texto { font-size: 19px; line-height: 1.6; color: #111; }
+  body.page-c #como-trabajo .steps.trabajo-tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  body.page-c #como-trabajo .trabajo-tres .st,
+  body.page-c #como-trabajo .trabajo-tres .st:nth-child(even) { margin: 0; padding: 28px; }
+  body.page-c #como-trabajo .trabajo-tres .st h3 { font-size: 26px; }
+  body.page-c #como-trabajo .trabajo-tres .st p { font-size: 16.5px; }
+  body.page-c .s1 { width: max-content; top: 25px; left: -30px; }
+  @media (max-width: 980px) {
+    body.page-c #como-trabajo .steps.trabajo-tres { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 980px) {
+    body.page-c #servicios .three { grid-template-rows: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    body.page-c .serv-contrata { margin: -36px auto 28px; font-size: 16px; }
+    body.page-c #servicios .fc.serv,
+    body.page-c #servicios .fc.serv:nth-child(even) { padding: 28px 24px; min-height: 0; }
+    body.page-c #servicios .fc.serv h3 { font-size: 28px; }
+    body.page-c .s1 { width: auto; max-width: 140px; top: 70px; padding: 10px 12px; }
+  }
+  body.page-c #servicios a.btn.bf,
+  body.page-c .taller a.btn.bf {
+    background: #F43B86;
+    color: #17121D;
+  }
+</style>

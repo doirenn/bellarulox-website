@@ -6,6 +6,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      filter: (page) => !/^\/(en\/)?blog(\/|$)/.test(new URL(page).pathname),
       serialize(item) {
         item.lastmod = '2026-11-23';
         return item;

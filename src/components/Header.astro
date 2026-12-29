@@ -4,8 +4,7 @@ import { localeFromPath, localePath, ui, agendaPath } from '../i18n/ui';
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const t = ui[locale];
-const onAgenda = path === '/agenda/' || path === '/en/book/' || path === '/en/agenda/';
-const ctaHref = onAgenda ? '#formulario' : agendaPath(locale);
+const ctaHref = agendaPath(locale);
 
 function active(href: string, hash: boolean) {
   if (hash) return false;
@@ -88,3 +87,10 @@ const { look } = Astro.props;
     });
   })();
 </script>
+
+<style is:global>
+  @media (min-width:981px) and (max-width:1240px){
+    body.page-c .c-links:has(a[href="/blog/"]){gap:16px;font-size:14px;white-space:nowrap}
+    body.page-c .c-bar:has(.c-links a[href="/blog/"]){gap:12px}
+  }
+</style>

@@ -49,7 +49,7 @@ const jsonLd = {
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=block"
       rel="stylesheet"
     />
-    <Seo title={title} description={description} path={path} noindex={noindex} />
+    <Seo title={title} description={description} path={path} noindex={noindex || /^\/(en\/)?blog(\/|$)/.test(path)} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <slot name="head" />
   </head>
