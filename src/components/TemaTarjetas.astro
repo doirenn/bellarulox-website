@@ -1,0 +1,25 @@
+---
+interface Item { title: string; text: string; href?: string; label?: string; external?: boolean }
+interface Props { kicker: string; title: string; items: Item[]; fondo?: 'blanco' | 'crema' }
+const { kicker, title, items, fondo = 'blanco' } = Astro.props;
+---
+<section class:list={['prob-c', 'tema-tarjetas', fondo === 'crema' && 'tema-tarjetas-crema']}>
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">{kicker}</span>
+      <h2>{title}</h2>
+    </div>
+    <div class:list={['cards', items.length % 3 === 0 ? 'tema-tres' : 'tema-dos']}>
+      {items.map((item) => (
+        <article class="card">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          {item.href && item.label && (
+            <a class="tema-enlace" href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener' : undefined}>{item.label}&nbsp;→</a>
+          )}
+        </article>
+      ))}
+    </div>
+    <slot />
+  </div>
+</section>

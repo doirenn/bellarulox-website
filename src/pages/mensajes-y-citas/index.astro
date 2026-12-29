@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import TemaHero from '../../components/TemaHero.astro';
+import TemaTarjetas from '../../components/TemaTarjetas.astro';
+import ServiciosActuales from '../../components/ServiciosActuales.astro';
+import '../../styles/tema.css';
+
+const title = "Mensajes, WhatsApp y citas para negocios de servicios | Bellarulox";
+const description = "Ideas para organizar los mensajes de tus clientes, las citas y los recordatorios de tu negocio de servicios.";
+
+const temas = [
+  { title: 'Revisa tu WhatsApp Business', text: 'Comprueba que el perfil, los mensajes automáticos, las etiquetas y el catálogo estén al día, y revisa la seguridad de la cuenta.' },
+  { title: 'Mensaje de fuera de horario con enlace para agendar', text: '«Ahora no estamos atendiendo. Si quieres agendar, hazlo aquí. Si prefieres hablar con alguien, te respondemos en nuestro próximo horario.»' },
+  { title: 'Una sola agenda', text: 'Reunir las citas en un calendario compartido facilita que tu equipo sepa qué horarios están disponibles y quién atiende a cada cliente.' },
+  { title: 'Confirmaciones y recordatorios', text: 'Una confirmación al agendar y un recordatorio antes de la cita ayudan a que el cliente tenga la información necesaria y pueda avisar si necesita cambiarla.' },
+];
+---
+
+<Base title={title} description={description} path="/mensajes-y-citas/" look="c">
+  <TemaHero nombre="Mensajes y citas" kicker="El problema" cita="Tengo que revisar varios chats para saber qué citas hay mañana." texto="Cuando la agenda está en tu cabeza, en un cuaderno o repartida entre conversaciones, es más fácil olvidar un mensaje o duplicar una cita.">
+    <Fragment slot="etiqueta">Mensajes y citas</Fragment>
+    <Fragment slot="titulo">Que no se pierdan los mensajes ni las citas</Fragment>
+    <Fragment slot="lead">Tus clientes pueden escribirte a cualquier hora. Un proceso claro ayuda a que sus mensajes y sus citas no dependan de tu memoria.</Fragment>
+  </TemaHero>
+
+  <TemaTarjetas kicker="Organización" title="Cómo ordenar mensajes y citas" items={temas} />
+
+  <ServiciosActuales intro="Puedes contratar cualquiera de estos servicios para ordenar los mensajes, las citas y otras tareas de tu negocio.">
+    <div class="tema-extra">
+      <p>No recupero números bloqueados ni garantizo que WhatsApp no limite una cuenta: eso lo decide Meta.</p>
+      <a class="btn" href="/protocolo-uso-seguro/">Haz el test de uso seguro de WhatsApp</a>
+    </div>
+  </ServiciosActuales>
+</Base>

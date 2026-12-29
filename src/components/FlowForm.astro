@@ -1,0 +1,161 @@
+---
+import type { Locale } from '../i18n/ui';
+import { AGENDA_FORM_ENDPOINT } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  mode: 'contacto';
+}
+const { locale } = Astro.props;
+const es = locale === 'es';
+const contactServices = [
+  { id: 'otro', es: 'Otro tema', en: 'Something else' },
+  { id: 'podcast', es: 'Podcast', en: 'Podcast' },
+  { id: 'colaboracion', es: 'Colaboración', en: 'Collaboration' },
+  { id: 'prensa', es: 'Prensa', en: 'Press' },
+  { id: 'taller', es: 'Aviso de taller', en: 'Workshop notice' },
+];
+const intros: Record<string, string> = es
+  ? {
+      otro: 'Escríbeme si no es para contratar un servicio.',
+      podcast: 'Si quieres hablar del podcast, cuéntame el tema.',
+      colaboracion: 'Si propones una colaboración, deja el contexto en pocas líneas.',
+      prensa: 'Si escribes por prensa, indica el medio y la fecha.',
+      taller: 'Déjame tu correo y te aviso cuando abra la próxima edición del taller.',
+    }
+  : {
+      otro: 'Write if this is not about booking a service.',
+      podcast: 'If you want to talk about the podcast, tell me the topic.',
+      colaboracion: 'If you are proposing a collaboration, leave a short context.',
+      prensa: 'If this is press, name the outlet and the date.',
+      taller: 'Leave your email and I will tell you when the next workshop edition opens.',
+    };
+const textos = es
+  ? {
+      saved: 'Gracias. Recibí tu mensaje y te responderé pronto.',
+      preview: 'No se pudo enviar tu mensaje. Escríbeme a marianm@bellarulox.com.',
+      error: 'No se pudo enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo. Si el problema sigue, escríbeme a marianm@bellarulox.com.',
+      sending: 'Enviando…',
+      hp: 'Deja este campo vacío',
+      privacy: 'Cómo cuido tus datos',
+    }
+  : {
+      saved: 'Thank you. I received your message and will reply soon.',
+      preview: 'Your message could not be sent. Write to me at marianm@bellarulox.com.',
+      error: 'Your message could not be sent. Check your connection and try again. If the problem continues, write to me at marianm@bellarulox.com.',
+      sending: 'Sending…',
+      hp: 'Leave this field empty',
+      privacy: '',
+    };
+---
+
+<section class="phero">
+  <div class="wrap flow">
+    <span class="eyebrow">{es ? 'Otros temas' : 'Other topics'}</span>
+    <h1>{es ? 'Escríbeme' : 'Write to me'}</h1>
+    <p class="lead" id="flow-intro">{intros.otro}</p>
+    <form class="form" id="flow-form" data-mode="contacto" method="post" action={AGENDA_FORM_ENDPOINT || undefined} data-endpoint={AGENDA_FORM_ENDPOINT} novalidate>
+      <label class="sr-only" for="servicio">{es ? 'Tema' : 'Topic'}</label>
+      <select class="field" id="servicio" name="servicio">
+        {contactServices.map((item) => <option value={item.id}>{es ? item.es : item.en}</option>)}
+      </select>
+      <label class="sr-only" for="nombre">{es ? 'Nombre' : 'Name'}</label>
+      <input class="field" id="nombre" name="nombre" type="text" required maxlength="120" placeholder={es ? 'Tu nombre' : 'Your name'} />
+      <label class="sr-only" for="correo">{es ? 'Correo' : 'Email'}</label>
+      <input class="field" id="correo" name="correo" type="email" required maxlength="160" placeholder={es ? 'Tu correo' : 'Your email'} />
+      <label class="sr-only" for="mensaje">{es ? 'Mensaje' : 'Message'}</label>
+      <textarea class="field" id="mensaje" name="mensaje" required maxlength="3000" placeholder={es ? 'Tu mensaje' : 'Your message'}></textarea>
+      <div class="trampa" aria-hidden="true">
+        <label for="flow-sitio-web">{textos.hp}</label>
+        <input id="flow-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button class="btn btn-primary" type="submit" id="flow-enviar" data-sending={textos.sending}>{es ? 'Enviar' : 'Send'}</button>
+      <p class="form-msg" id="flow-msg" role="status" hidden></p>
+    </form>
+    {es && (
+      <p class="hint">
+        Tus datos se usan solo para responderte. <a href="/privacidad/">{textos.privacy}</a>.
+      </p>
+    )}
+  </div>
+</section>
+
+<style>
+  .form { position: relative; }
+  .trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .hint a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+</style>
+
+<script is:inline define:vars={{ intros, textos, locale }}>
+  (function () {
+    var form = document.getElementById('flow-form');
+    var intro = document.getElementById('flow-intro');
+    var select = document.getElementById('servicio');
+    var msg = document.getElementById('flow-msg');
+    var boton = document.getElementById('flow-enviar');
+    if (!form || !select || !intro || !msg || !boton) return;
+    var params = new URLSearchParams(window.location.search);
+    var asked = params.get('servicio');
+    if (asked && select.querySelector('option[value="' + asked + '"]')) select.value = asked;
+    function paint() {
+      intro.textContent = intros[select.value] || intros.otro || '';
+    }
+    select.addEventListener('change', paint);
+    paint();
+
+    function aviso(texto, tipo) {
+      msg.hidden = false;
+      msg.className = 'form-msg ' + tipo;
+      msg.textContent = texto;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var datos = new FormData(form);
+      if ((datos.get('sitio_web') || '').toString().trim() !== '') {
+        aviso(textos.saved, 'ok');
+        return;
+      }
+      var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+      if (!endpoint) {
+        aviso(textos.preview, 'error');
+        return;
+      }
+      var cuerpo = {
+        formulario: 'contacto',
+        idioma: locale,
+        servicio: (datos.get('servicio') || '').toString(),
+        nombre: (datos.get('nombre') || '').toString().trim(),
+        correo: (datos.get('correo') || '').toString().trim(),
+        mensaje: (datos.get('mensaje') || '').toString().trim(),
+        sitio_web: '',
+        pagina: window.location.href
+      };
+      var etiqueta = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = textos.sending;
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(cuerpo)
+      })
+        .then(function () {
+          aviso(textos.saved, 'ok');
+          form.reset();
+          paint();
+        })
+        .catch(function () {
+          aviso(textos.error, 'err');
+        })
+        .finally(function () {
+          boton.disabled = false;
+          boton.textContent = etiqueta;
+        });
+    });
+  })();
+</script>

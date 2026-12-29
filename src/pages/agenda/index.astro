@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgendaPage from '../../components/AgendaPage.astro';
+import { agendaOf } from '../../i18n/agenda';
+
+const t = agendaOf('es');
+---
+<Base title={t.metaTitle} description={t.metaDescription} path="/agenda/" look="c">
+  <AgendaPage locale="es" />
+</Base>

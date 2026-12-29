@@ -1,0 +1,60 @@
+---
+import { categorias, tiempoLectura, type Articulo } from '../data/blog';
+interface Props { articulo: Articulo; nivel?: 'h2' | 'h3' }
+const { articulo, nivel = 'h3' } = Astro.props;
+const d = articulo.data;
+const cat = categorias[d.categoria];
+const Titulo = nivel;
+const href = `/blog/${articulo.id}/`;
+---
+<article class="bl-card">
+  <a class="bl-cover" href={href} style={`background:${cat.color}`} tabindex="-1" aria-hidden="true">
+    {d.categoria === 'correo' && (
+      <svg viewBox="0 0 320 180" fill="none">
+        <rect x="64" y="30" width="192" height="122" rx="18" fill="#fff" stroke="#4B0082" stroke-width="4" transform="rotate(-8 160 90)"/>
+        <rect x="76" y="43" width="192" height="112" rx="18" fill="#4B0082" stroke="#4B0082" stroke-width="4"/>
+        <path d="m84 57 88 57 88-57" stroke="#F8F4E6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="263" cy="43" r="23" fill="#F43B86" stroke="#1A1224" stroke-width="3"/>
+        <path d="m253 43 7 7 13-14" stroke="#1A1224" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    )}
+    {d.categoria === 'ia-con-control' && (
+      <svg viewBox="0 0 320 180" fill="none">
+        <rect x="70" y="23" width="180" height="140" rx="22" fill="#fff" stroke="#4B0082" stroke-width="4"/>
+        <path d="M112 48v90M160 48v90M208 48v90" stroke="#EBDDFA" stroke-width="12" stroke-linecap="round"/>
+        <rect x="96" y="64" width="32" height="20" rx="8" fill="#4B0082"/>
+        <rect x="144" y="105" width="32" height="20" rx="8" fill="#F43B86" stroke="#1A1224" stroke-width="2"/>
+        <rect x="192" y="77" width="32" height="20" rx="8" fill="#D4AF37" stroke="#1A1224" stroke-width="2"/>
+        <circle cx="250" cy="132" r="27" fill="#4B0082"/>
+        <path d="m239 132 8 8 15-16" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    )}
+    {d.categoria === 'artistas-y-eventos' && (
+      <svg viewBox="0 0 320 180" fill="none">
+        <rect x="65" y="31" width="145" height="128" rx="18" fill="#fff" stroke="#4B0082" stroke-width="4"/>
+        <path d="M65 66h145M101 22v22M173 22v22" stroke="#4B0082" stroke-width="5" stroke-linecap="round"/>
+        <path d="M91 91h25m22 0h25M91 117h25m22 0h25" stroke="#D9C5EC" stroke-width="12" stroke-linecap="round"/>
+        <rect x="204" y="43" width="48" height="75" rx="24" fill="#4B0082"/>
+        <path d="M190 99a38 38 0 0 0 76 0M228 137v23m-23 0h46" stroke="#4B0082" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="72" cy="137" r="19" fill="#F43B86"/>
+      </svg>
+    )}
+    {d.categoria === 'seguimiento' && (
+      <svg viewBox="0 0 320 180" fill="none">
+        <rect x="99" y="22" width="122" height="140" rx="16" fill="#fff" stroke="#4B0082" stroke-width="4"/>
+        <path d="M124 61h72m-72 28h72m-72 28h45" stroke="#4B0082" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    )}
+  </a>
+  <div class="bl-card-body">
+    <div class="bl-card-meta">
+      <a class="bl-cat" href={`/blog/categoria/${d.categoria}/`}>{cat.nombre}</a>
+    </div>
+    <Titulo class="bl-card-title"><a href={href}>{d.title}</a></Titulo>
+    <p class="bl-excerpt">{d.excerpt}</p>
+    <div class="bl-card-foot">
+      <span>{tiempoLectura(articulo)} min de lectura{d.ejemplo && ' · Ejemplo'}</span>
+      <a href={href} aria-label={`Leer artículo: ${d.title}`}>Leer artículo <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>

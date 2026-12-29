@@ -1,0 +1,242 @@
+---
+import { agendaPath, type Locale } from '../i18n/ui';
+import { homeOf } from '../i18n/home';
+import { WORKSHOP_WAITLIST_URL } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = homeOf(locale);
+const s = t.stickers;
+const book = agendaPath(locale);
+const notify = WORKSHOP_WAITLIST_URL;
+const motto = t.motto.join(' ');
+---
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">{t.eyebrow}</span>
+      <h1>{t.h1a}<span class="br">{t.h1b}<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 50 2, 100 18, 150 8 S 250 14, 297 5"/></svg></span></h1>
+      <p class="lede">{t.lead}</p>
+      <div class="cta" style="display:flex;gap:14px;margin-top:32px;flex-wrap:wrap">
+        <a class="btn bp" href={book}>{t.cta}</a>
+      </div>
+      <p class="call-note">{t.callNote}</p>
+    </div>
+    <div class="stage">
+      <div class="panel">
+        <picture>
+          <source type="image/avif" srcset="/assets/hero/marian-480.avif 480w, /assets/hero/marian-768.avif 768w, /assets/hero/marian-1153.avif 1153w" sizes="(max-width: 900px) 78vw, 420px" />
+          <source type="image/webp" srcset="/assets/hero/marian-480.webp 480w, /assets/hero/marian-768.webp 768w, /assets/hero/marian-1153.webp 1153w" sizes="(max-width: 900px) 78vw, 420px" />
+          <img src="/assets/hero/marian-768.webp" alt="Marian Montilla" width="1153" height="1319" />
+        </picture>
+      </div>
+      <div class="stk s1"><b>{s.time}</b><span>{s.timeLabel}</span></div>
+      <div class="stk s2"><b>{s.lang}</b><span>{s.langLabel}</span></div>
+      <div class="stk s4"><b>{s.online}</b><span>{s.onlineLabel}</span></div>
+      <div class="stk s3"><b>{s.meet}</b><span>{s.meetLabel}</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="rib" aria-hidden="true">
+  <div class="tape b"><span>{motto}</span><i></i><span>{motto}</span><i></i><span>{motto}</span></div>
+  <div class="tape a"><span>{motto}</span><i></i><span>{motto}</span><i></i><span>{motto}</span></div>
+</div>
+
+<section class="start-c">
+  <div class="wrap">
+    <article class="start-card">
+      <span class="pill">{t.startKicker}</span>
+      <h2>{t.startTitle}</h2>
+      <ol>
+        {t.startSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p>{t.startFoot}</p>
+    </article>
+  </div>
+</section>
+
+<section class="prob-c" id="dolor">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">{t.painKicker}</span>
+      <h2>{t.painTitle}</h2>
+      <p>{t.painLead}</p>
+    </div>
+    <div class="cards">
+      {t.pains.map((item) => (
+        <article class="card">
+          <div class="badge"><img src={item.icon} alt="" /></div>
+          <p><strong>{item.strong}</strong>{item.rest}</p>
+        </article>
+      ))}
+    </div>
+    <div class="close">
+      <h3>{t.painCloseA}<span class="br">{t.painCloseB}<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 50 2, 100 18, 150 8 S 250 14, 297 5"/></svg></span></h3>
+    </div>
+  </div>
+</section>
+
+<div class="fwrap">
+  <section class="front" id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill">{t.servicesKicker}</span>
+        <h2>{t.servicesTitle}</h2>
+        <p>{t.servicesLead}</p>
+      </div>
+      <p class="serv-contrata">{t.servicesHire}</p>
+      <div class="three">
+        {t.services.map((item) => (
+          <article class="fc serv">
+            <h3>{item.title}</h3>
+            <p class="serv-texto">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="serv-nota">{t.servicesNote}</p>
+      <div class="acts" style="margin-top:36px">
+        <a class="btn bf" href={book}>{t.cta}</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="how" id="como-trabajo">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">{t.workKicker}</span>
+      <h2>{t.workTitle}</h2>
+      <p>{t.workLead}</p>
+    </div>
+    <div class="steps trabajo-tres">
+      {t.steps.map((step) => (
+        <article class="st">
+          <h3>{step.t}</h3>
+          <p>{step.d}</p>
+          {'tags' in step && step.tags && (
+            <div class="tags">{step.tags.map((tag) => <span>{tag}</span>)}</div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="taller-c" id="taller">
+  <div class="wrap">
+    <div class="taller">
+      <div>
+        <span class="pill">{t.workshopKicker}</span>
+        <h2>{t.workshopTitle}</h2>
+        <p>{t.workshopText}</p>
+        <a class="btn bf" href={notify} target="_blank" rel="noopener">{t.workshopCta}</a>
+      </div>
+      <ul>
+        {t.workshopItems.map((item) => (
+          <li><b>{item.label}</b>{item.text}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="quien-soy">
+  <div class="wrap">
+    <div class="ph">
+      <div class="blob real">
+        <img src="/assets/marian-quien-soy.jpg" alt={t.aboutAlt} width="720" height="1280" />
+      </div>
+    </div>
+    <div>
+      <span class="pill">{t.aboutKicker}</span>
+      <h2>{t.aboutTitle}</h2>
+      <p class="bio">{t.aboutBio}</p>
+      <p>{t.aboutMore}</p>
+      <div class="info">
+        <div><b>{t.whereKicker}</b><span>{t.where}</span></div>
+        <div><b>{t.whoKicker}</b><span>{t.who}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-c" id="preguntas">
+  <div class="wrap faq-wrap">
+    <div>
+      <span class="pill">{t.faqKicker}</span>
+      <h2>{t.faqTitle}</h2>
+      <p class="faq-lead">{t.faqLead}</p>
+    </div>
+    <div class="faq">
+      {t.faqs.map((item) => (
+        <details open={'open' in item && item.open ? true : undefined}>
+          <summary>{item.q}</summary>
+          <div class="ans">{item.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="talkw">
+  <section class="talk">
+    <span class="pill">{t.talkKicker}</span>
+    <h2>{t.talkTitle}</h2>
+    <p>{t.talkLead}</p>
+    <div class="acts">
+      <a class="btn bp" href={book}>{t.cta}</a>
+    </div>
+    <p class="talk-mail"><a href="mailto:marianm@bellarulox.com">{t.talkMail}</a></p>
+  </section>
+</div>
+
+<style is:global>
+  body.page-c .serv-contrata {
+    margin: -36px auto 40px;
+    text-align: center;
+    color: #F8F4E6;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  body.page-c #servicios .three { align-items: stretch; }
+  body.page-c #servicios .fc.serv,
+  body.page-c #servicios .fc.serv:nth-child(even) {
+    margin: 0;
+    padding: 36px 30px;
+    min-height: 280px;
+    gap: 20px;
+  }
+  body.page-c #servicios .fc.serv h3 { font-size: 32px; line-height: 1.1; color: #111; }
+  body.page-c #servicios .fc.serv .serv-texto { font-size: 19px; line-height: 1.6; color: #111; }
+  body.page-c #como-trabajo .steps.trabajo-tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  body.page-c #como-trabajo .trabajo-tres .st,
+  body.page-c #como-trabajo .trabajo-tres .st:nth-child(even) { margin: 0; padding: 28px; }
+  body.page-c #como-trabajo .trabajo-tres .st h3 { font-size: 26px; }
+  body.page-c #como-trabajo .trabajo-tres .st p { font-size: 16.5px; }
+  body.page-c .s1 { width: max-content; top: 25px; left: -30px; }
+  @media (max-width: 980px) {
+    body.page-c #como-trabajo .steps.trabajo-tres { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 980px) {
+    body.page-c #servicios .three { grid-template-rows: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    body.page-c .serv-contrata { margin: -36px auto 28px; font-size: 16px; }
+    body.page-c #servicios .fc.serv,
+    body.page-c #servicios .fc.serv:nth-child(even) { padding: 28px 24px; min-height: 0; }
+    body.page-c #servicios .fc.serv h3 { font-size: 28px; }
+    body.page-c .s1 { width: auto; max-width: 140px; top: 70px; padding: 10px 12px; }
+  }
+  body.page-c #servicios a.btn.bf,
+  body.page-c .taller a.btn.bf {
+    background: #F43B86;
+    color: #17121D;
+  }
+</style>

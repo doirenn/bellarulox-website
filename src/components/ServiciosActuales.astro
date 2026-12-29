@@ -1,0 +1,38 @@
+---
+import { homeOf } from '../i18n/home';
+interface Props { intro?: string }
+const { intro = 'Puedes elegir la forma de trabajar que mejor encaje con tu negocio.' } = Astro.props;
+const t = homeOf('es');
+---
+<div class="fwrap">
+  <section class="front" id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill">{t.servicesKicker}</span>
+        <h2>{t.servicesTitle}</h2>
+        <p>{intro}</p>
+      </div>
+      <p class="serv-contrata">{t.servicesHire}</p>
+      <div class="three">
+        {t.services.map((item) => (
+          <article class="fc serv">
+            <h3>{item.title}</h3>
+            <p class="serv-texto">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <slot />
+    </div>
+  </section>
+</div>
+
+<div class="talkw">
+  <section class="talk">
+    <span class="pill">Hablemos de tu negocio · 30 minutos por Google Meet</span>
+    <h2>¿Empezamos por conocernos?</h2>
+    <p>30 minutos por Google Meet para conocernos, entender tu negocio y ver si puedo ayudarte y cuál de mis servicios encaja.</p>
+    <div class="acts">
+      <a class="btn bp" href="/agenda/">Hablemos de tu negocio</a>
+    </div>
+  </section>
+</div>

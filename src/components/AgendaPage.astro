@@ -1,0 +1,309 @@
+---
+import { BOOKING_URL, BOOKING_EMBED_URL, WORKSHOP_WAITLIST_URL, AGENDA_FORM_ENDPOINT, MOSTRAR_FORMULARIOS } from '../data/site';
+import { agendaOf } from '../i18n/agenda';
+import type { Locale } from '../i18n/ui';
+import { homeOf } from '../i18n/home';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = agendaOf(locale);
+const services = homeOf(locale);
+const notify = WORKSHOP_WAITLIST_URL;
+const es = locale === 'es';
+const mostrarFormulario = MOSTRAR_FORMULARIOS;
+const embedSrc = BOOKING_EMBED_URL + (es ? '&hl=es' : '&hl=en');
+
+// Textos nuevos del flujo «enviar formulario y luego elegir horario».
+const f = es
+  ? {
+      bookHint: 'Al enviar el formulario eliges día y hora en mi calendario, aquí mismo.',
+      sending: 'Enviando…',
+      error: 'No se pudieron enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo. Si el problema sigue, escríbeme a marianm@bellarulox.com.',
+      doneTitle: '¡Gracias! Recibí tus respuestas.',
+      doneText: 'Ahora elige el día y la hora para «Hablemos de tu negocio»: 30 minutos por Google Meet para conocernos, entender tu negocio y ver si puedo ayudarte y cuál de mis servicios encaja.',
+      frameTitle: 'Calendario para elegir el día y la hora de «Hablemos de tu negocio»',
+      fallback: '¿No ves el calendario?',
+      fallbackLink: 'Ábrelo en una pestaña nueva',
+      edit: 'Corregir mis respuestas',
+      hp: 'Deja este campo vacío',
+    }
+  : {
+      bookHint: 'When you send the form, you choose a day and time on my calendar, right here.',
+      sending: 'Sending…',
+      error: 'Your answers could not be sent. Check your connection and try again. If the problem continues, write to me at marianm@bellarulox.com.',
+      doneTitle: 'Thank you! I received your answers.',
+      doneText: "Now choose the day and time for “Let's talk about your business”: 30 minutes on Google Meet to get to know each other, understand your business, and see if I can help you and which of my services fits.",
+      frameTitle: "Calendar to choose the day and time for “Let's talk about your business”",
+      fallback: 'Can you not see the calendar?',
+      fallbackLink: 'Open it in a new tab',
+      edit: 'Edit my answers',
+      hp: 'Leave this field empty',
+    };
+---
+
+<section class:list={['ag-hero', !mostrarFormulario && 'ag-hero-directo']}>
+  <div class="wrap">
+    <span class="pill">{t.pill}</span>
+    <h1>{t.h1a}<span class="br">{t.h1b}<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 50 2, 100 18, 150 8 S 250 14, 297 5"/></svg></span></h1>
+    <p class="lede">{t.lead}</p>
+  </div>
+</section>
+
+<section class="ag">
+  <div class="wrap">
+    <div class:list={['ag-grid', !mostrarFormulario && 'ag-directo']} id="agenda-grid">
+      <article class="ag-main">
+        {mostrarFormulario && (
+        <>
+        <div class="ds gold"><div><small>{t.badgeSmall}</small>{t.badge}</div></div>
+        <span class="pill">{t.start}</span>
+        </>
+        )}
+        <h2>{mostrarFormulario ? t.title : (es ? 'Elige el día y la hora' : 'Choose a day and time')}</h2>
+        <div class="meta"><span>{t.duration}</span><span>{t.meet}</span></div>
+        <p>{mostrarFormulario ? t.intro : (es ? 'Reserva directamente en este calendario.' : 'Book directly in this calendar.')}</p>
+        {mostrarFormulario && (
+        <form class="af" id="formulario" method="post" action={AGENDA_FORM_ENDPOINT || undefined} novalidate data-endpoint={AGENDA_FORM_ENDPOINT}>
+          <span class="step">{t.step}</span>
+          <div class="row2">
+            <div class="fl"><label for="n">{t.name}</label><input class="in" id="n" name="nombre" autocomplete="name" placeholder={t.namePh} required maxlength="120" /></div>
+            <div class="fl"><label for="e">{t.email}</label><input class="in" id="e" name="correo" type="email" autocomplete="email" placeholder={t.emailPh} required maxlength="160" /></div>
+          </div>
+          <div class="fl"><label for="wa">{t.whatsapp} <small>{t.optional}</small></label><input class="in" id="wa" name="whatsapp" type="tel" autocomplete="tel" placeholder={t.whatsappPh} maxlength="40" /></div>
+          <div class="fl">
+            <span class="lb">{t.workshopQ}</span>
+            <div class="opts yn">
+              <label class="opt r"><input type="radio" name="taller" value="si" /><span>{t.yes}</span></label>
+              <label class="opt r"><input type="radio" name="taller" value="no" /><span>{t.no}</span></label>
+            </div>
+            <div class="fl sub" id="cual" hidden>
+              <label for="c">{t.which}</label>
+              <input class="in" id="c" name="cual" placeholder={t.whichPh} maxlength="200" />
+            </div>
+          </div>
+          <div class="fl"><label for="giro">{t.giro} <small>{t.giroHint}</small></label><textarea class="in" id="giro" name="giro" placeholder={t.giroPh} maxlength="1000"></textarea></div>
+          <div class="fl"><label for="q">{t.need}</label><textarea class="in grande" id="q" name="necesitas" placeholder={t.needPh} maxlength="3000"></textarea></div>
+          <div class="fl"><label for="redes">{t.links} <small>{t.optional}</small></label><input class="in" id="redes" name="enlaces" placeholder={t.linksPh} maxlength="500" /></div>
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio-web">{f.hp}</label>
+            <input id="sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="go">
+            <button class="btn bf" type="submit" id="agenda-enviar" data-label={t.book} data-sending={f.sending}>{t.book}</button>
+            <p>{f.bookHint}</p>
+            <p class="agenda-error" id="agenda-error" role="alert" hidden>{f.error}</p>
+          </div>
+        </form>
+        )}
+
+        {!mostrarFormulario && (
+        <div class="agenda-reserva agenda-reserva-directa" id="agenda-reserva">
+          <iframe
+            id="agenda-calendario"
+            src={embedSrc}
+            title={f.frameTitle}
+            loading="eager"
+            style="border:0"
+          ></iframe>
+          <p class="agenda-alt">
+            {f.fallback} <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{f.fallbackLink}</a>
+          </p>
+        </div>
+        )}
+        {mostrarFormulario && (
+        <div class="agenda-reserva" id="agenda-reserva" hidden>
+          <div class="agenda-ok" role="status" tabindex="-1" id="agenda-ok">
+            <strong>{f.doneTitle}</strong>
+            <span>{f.doneText}</span>
+          </div>
+          <iframe
+            id="agenda-calendario"
+            data-src={embedSrc}
+            title={f.frameTitle}
+            loading="lazy"
+            style="border:0"
+          ></iframe>
+          <p class="agenda-alt">
+            {f.fallback} <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">{f.fallbackLink}</a>
+          </p>
+          <button class="agenda-editar" type="button" id="agenda-editar">{f.edit}</button>
+        </div>
+        )}
+      </article>
+      <aside class="side">
+        <div class="agenda-servicios">
+          <span class="pill">{t.next}</span>
+          <p>{services.servicesHire}</p>
+        </div>
+        {services.services.map((item) => (
+          <article class="ic uno agenda-servicio">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+        <article class="ic tal">
+          <div class="bdg"><img src="/assets/loto_dorado.svg" alt="" /></div>
+          <span class="pill">{t.workshops}</span>
+          <h3>{t.learnTitle}</h3>
+          <p>{t.learnText}</p>
+          <a class="btn" href={notify} target="_blank" rel="noopener">{t.learnCta}</a>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .agenda-servicios { display: grid; justify-items: start; gap: 12px; }
+  body.page-c .agenda-servicios p { font-size: 16px; font-weight: 700; color: #111; }
+  body.page-c .ic.uno.agenda-servicio { background: #fff; color: #111; padding: 26px 28px; border: 2px solid #4B0082; border-radius: 28px; gap: 10px; }
+  body.page-c .agenda-servicio h3 { font-size: 27px; color: #111; }
+  body.page-c .agenda-servicio p { font-size: 16px; color: #111; }
+  .af .trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .af { position: relative; }
+  .af[hidden], .agenda-reserva[hidden] { display: none; }
+  .go .btn { border: 0; cursor: pointer; font-family: var(--sans); }
+  .go .btn[disabled] { opacity: .7; cursor: progress; }
+  body.page-c .go p.agenda-error {
+    margin: 0; padding: 12px 16px; border-radius: 16px; background: #FDE7EF;
+    color: #8E2348; font-weight: 600; text-align: left;
+  }
+  .agenda-reserva { display: grid; gap: 18px; margin-top: 28px; padding-top: 28px; border-top: 2px dashed #E3D6F0; }
+  .agenda-ok { display: grid; gap: 6px; background: #EBDDFA; border-radius: 22px; padding: 18px 20px; color: #1A1224; }
+  .agenda-ok strong { font: 800 22px 'Bricolage Grotesque', sans-serif; color: #4B0082; }
+  .agenda-ok span { font-size: 16px; font-weight: 500; }
+  .agenda-ok:focus { outline: none; }
+  #agenda-calendario { width: 100%; height: 760px; border-radius: 22px; background: #fff; }
+  .agenda-alt { margin: 0; font-size: 14.5px; font-weight: 500; color: #5A4F66; text-align: center; }
+  .agenda-alt a { color: #4B0082; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .agenda-editar { justify-self: center; background: none; border: 0; cursor: pointer; color: #5A4F66; font: 600 14px var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+  /* Al mostrar el calendario, la tarjeta ocupa todo el ancho para que la agenda de Google se vea completa. */
+  .ag-grid.con-reserva { grid-template-columns: minmax(0, 1fr); }
+  .ag-grid.con-reserva .side { display: none; }
+  @media (max-width: 640px) {
+    #agenda-calendario { height: 980px; }
+  }
+.agenda-reserva-directa { margin-top: 18px; padding-top: 0; border-top: 0; gap: 12px; }
+  body.page-c .ag-hero-directo { padding: 28px 0 12px; }
+  body.page-c .ag-hero-directo h1 { font-size: clamp(36px, 3.8vw, 52px); margin: 10px auto 12px; max-width: none; }
+  body.page-c .ag-hero-directo h1 .br { display: inline; }
+  body.page-c .ag-hero-directo h1 .br svg { display: none; }
+  body.page-c .ag-hero-directo .lede { font-size: 17px; }
+  body.page-c .ag-directo .ag-main { padding: 28px; }
+  body.page-c .ag-directo .ag-main h2 { margin: 0 0 12px; padding-right: 0; font-size: clamp(28px, 2.6vw, 36px); }
+  body.page-c .ag-directo .ag-main > p { font-size: 16px; color: #111; }
+  .agenda-reserva { scroll-margin-top: 110px; }
+  @media (max-width: 640px) {
+    body.page-c .ag-directo .ag-main { padding: 24px 16px; }
+  }
+</style>
+
+{mostrarFormulario && (
+<script is:inline define:vars={{ locale }}>
+  (function () {
+    var box = document.getElementById('cual');
+    if (box) {
+      var paint = function () {
+        var chosen = document.querySelector('input[name="taller"]:checked');
+        box.hidden = !chosen || chosen.value !== 'si';
+      };
+      document.querySelectorAll('input[name="taller"]').forEach(function (input) {
+        input.addEventListener('change', paint);
+      });
+      paint();
+    }
+
+    var form = document.getElementById('formulario');
+    var reserva = document.getElementById('agenda-reserva');
+    var frame = document.getElementById('agenda-calendario');
+    var error = document.getElementById('agenda-error');
+    var boton = document.getElementById('agenda-enviar');
+    var ok = document.getElementById('agenda-ok');
+    var editar = document.getElementById('agenda-editar');
+    if (!form || !reserva || !frame || !error || !boton) return;
+
+    function mostrarReserva() {
+      if (!frame.getAttribute('src')) {
+        frame.setAttribute('src', frame.getAttribute('data-src'));
+      } else {
+        // Si se vuelve a mostrar, se recarga para que Google mida bien el ancho visible.
+        frame.setAttribute('src', frame.getAttribute('src'));
+      }
+      form.hidden = true;
+      reserva.hidden = false;
+      var grid = document.getElementById('agenda-grid');
+      if (grid) grid.classList.add('con-reserva');
+      if (ok) ok.focus({ preventScroll: true });
+      reserva.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      error.hidden = true;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var datos = new FormData(form);
+      // Campo trampa: si un robot lo llenó, no se envía nada.
+      if ((datos.get('sitio_web') || '').toString().trim() !== '') {
+        mostrarReserva();
+        return;
+      }
+      var taller = (datos.get('taller') || '').toString();
+      var cuerpo = {
+        formulario: 'agenda',
+        idioma: locale,
+        nombre: (datos.get('nombre') || '').toString().trim(),
+        correo: (datos.get('correo') || '').toString().trim(),
+        whatsapp: (datos.get('whatsapp') || '').toString().trim(),
+        taller: taller,
+        cual: taller === 'si' ? (datos.get('cual') || '').toString().trim() : '',
+        giro: (datos.get('giro') || '').toString().trim(),
+        necesitas: (datos.get('necesitas') || '').toString().trim(),
+        enlaces: (datos.get('enlaces') || '').toString().trim(),
+        sitio_web: '',
+        pagina: window.location.href
+      };
+      var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+      if (!endpoint) {
+        error.hidden = false;
+        return;
+      }
+      boton.disabled = true;
+      boton.textContent = boton.getAttribute('data-sending') || boton.textContent;
+      // text/plain evita la verificación previa de CORS; Apps Script no envía cabeceras CORS,
+      // por eso se usa mode 'no-cors' y la respuesta es opaca (no se puede leer).
+      fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(cuerpo)
+      })
+        .then(function () {
+          mostrarReserva();
+        })
+        .catch(function () {
+          error.hidden = false;
+        })
+        .finally(function () {
+          boton.disabled = false;
+          boton.textContent = boton.getAttribute('data-label') || boton.textContent;
+        });
+    });
+
+    if (editar) {
+      editar.addEventListener('click', function () {
+        reserva.hidden = true;
+        form.hidden = false;
+        var grid = document.getElementById('agenda-grid');
+        if (grid) grid.classList.remove('con-reserva');
+        var nombre = document.getElementById('n');
+        if (nombre) nombre.focus();
+      });
+    }
+  })();
+</script>
+)}

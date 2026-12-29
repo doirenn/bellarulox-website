@@ -1,0 +1,10 @@
+---
+import BlogListado from '../../../components/BlogListado.astro';
+import { categorias, type Categoria } from '../../../data/blog';
+
+export function getStaticPaths() {
+  return Object.keys(categorias).map((categoria) => ({ params: { categoria } }));
+}
+const categoria = Astro.params.categoria as Categoria;
+---
+<BlogListado categoria={categoria} />

@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import TemaHero from '../../components/TemaHero.astro';
+import TemaTarjetas from '../../components/TemaTarjetas.astro';
+import ServiciosActuales from '../../components/ServiciosActuales.astro';
+import { APPLE_PODCAST, SPOTIFY_SHOW, WORKSHOP_WAITLIST_URL, YOUTUBE } from '../../data/site';
+import '../../styles/tema.css';
+
+const title = "Aprende a usar IA y organizar tu negocio | Marian Montilla · Bellarulox";
+const description = "Aprende de forma práctica a usar la inteligencia artificial y tus propias herramientas para organizar tu negocio, con talleres, recursos y el podcast.";
+
+const pasos = [
+  { title: 'Elige una tarea concreta', text: 'Empieza por algo que repitas con frecuencia, como ordenar correos o preparar un resumen, y describe cómo lo haces hoy.' },
+  { title: 'Usa tus propias herramientas', text: 'Revisa qué puedes hacer con las herramientas que ya utiliza tu negocio, como el correo, WhatsApp o la agenda.' },
+  { title: 'Prueba antes de aplicarlo', text: 'Haz una primera prueba con información que no sea confidencial y revisa el resultado antes de usarlo con clientes.' },
+  { title: 'Talleres virtuales', text: 'Sesiones en vivo sobre un tema puntual (por ejemplo, Google Business, WhatsApp Business, agendamiento o IA aplicada al trabajo). Las próximas fechas se publican aquí.', href: WORKSHOP_WAITLIST_URL, label: 'Avísame de la próxima edición', external: true },
+  { title: 'Recursos', text: 'Guías y la Calculadora Bellarulox, para resolver algo puntual.', href: '/recursos/', label: 'Ver recursos' },
+];
+---
+
+<Base title={title} description={description} path="/aprende/" look="c">
+  <TemaHero nombre="Aprende" kicker="Podcast" cita="" texto="Historias y conversaciones sobre negocio, IA, mentalidad y contenido." tono="lila">
+    <Fragment slot="etiqueta">Aprende</Fragment>
+    <Fragment slot="titulo">Aprende a hacerlo tú</Fragment>
+    <Fragment slot="lead">Si prefieres entender cómo funciona, te enseño de forma práctica, con tus propias herramientas.</Fragment>
+  </TemaHero>
+
+  <TemaTarjetas kicker="Primeros pasos" title="Cómo empezar a aprender" items={pasos} />
+
+  <section class="tema-para">
+    <div class="wrap">
+      <div class="head">
+        <span class="pill">Podcast</span>
+        <h2>Podcast</h2>
+        <p>Historias y conversaciones sobre negocio, IA, mentalidad y contenido.</p>
+      </div>
+      <div class="tema-chips">
+        <a href={SPOTIFY_SHOW} target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href={APPLE_PODCAST} target="_blank" rel="noopener noreferrer">Apple Podcasts</a>
+        <a href={YOUTUBE} target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="/podcast/">Escuchar en el sitio</a>
+      </div>
+    </div>
+  </section>
+
+  <ServiciosActuales intro="Si quieres aplicar lo aprendido a tu negocio, puedes trabajar conmigo con el servicio que elijas." />
+</Base>

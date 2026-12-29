@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import TemaHero from '../../components/TemaHero.astro';
+import TemaTarjetas from '../../components/TemaTarjetas.astro';
+import ServiciosActuales from '../../components/ServiciosActuales.astro';
+import '../../styles/tema.css';
+
+const title = "Operaciones con IA para negocios de servicios | Marian Montilla";
+const description = "Organiza la operación de tu negocio de servicios: correos, citas, clientes y tareas repetitivas, con inteligencia artificial y control de tu equipo.";
+
+const temas = [
+  { title: 'Correos y mensajes', text: 'Revisar cómo llegan las solicitudes ayuda a distinguir lo que necesita una respuesta rápida de lo que puede esperar.' },
+  { title: 'Información de clientes', text: 'Un registro común permite saber qué pidió cada cliente, qué está pendiente y quién se encarga de cada tarea.' },
+  { title: 'Tareas repetitivas', text: 'Copiar datos, ordenar archivos o preparar recordatorios son actividades que se pueden simplificar antes de automatizarlas.' },
+  { title: 'Decisiones de tu equipo', text: 'Conviene definir qué puede hacer la IA, qué revisa una persona y qué decisiones nunca se delegan.' },
+];
+---
+
+<Base title={title} description={description} path="/operaciones/" look="c">
+  <TemaHero nombre="Operaciones" kicker="Te pasa si" cita="Todo espera a que tú tengas tiempo." texto="Respondes el mismo correo una y otra vez, tu registro de clientes está a medias y la información queda repartida entre varias herramientas.">
+    <Fragment slot="etiqueta">Operaciones</Fragment>
+    <Fragment slot="titulo">Que tu operación no dependa de ti</Fragment>
+    <Fragment slot="lead">Cuando las tareas repetitivas dependen siempre de ti, es difícil dedicar tiempo a otras partes del negocio. La IA puede ayudarte a ordenar ese trabajo mientras tú mantienes el control.</Fragment>
+  </TemaHero>
+
+  <TemaTarjetas kicker="Tu operación" title="¿Por dónde se pierde el tiempo?" items={temas} />
+
+  <ServiciosActuales intro="Cada uno de estos servicios aborda la operación de tu negocio de una manera diferente." />
+</Base>
