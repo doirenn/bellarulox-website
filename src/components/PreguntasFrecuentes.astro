@@ -1,0 +1,23 @@
+---
+interface Item { readonly q: string; readonly a: string; readonly open?: boolean }
+interface Props { kicker: string; title: string; lead?: string; items: readonly Item[] }
+const { kicker, title, lead, items } = Astro.props;
+---
+
+<section class="faq-c" id="preguntas">
+  <div class="wrap faq-wrap">
+    <div>
+      <span class="pill">{kicker}</span>
+      <h2>{title}</h2>
+      {lead && <p class="faq-lead">{lead}</p>}
+    </div>
+    <div class="faq">
+      {items.map((item) => (
+        <details open={item.open ? true : undefined}>
+          <summary>{item.q}</summary>
+          <div class="ans">{item.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

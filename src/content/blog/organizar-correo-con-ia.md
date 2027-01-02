@@ -10,7 +10,7 @@ respuesta: "Para organizar el correo con inteligencia artificial, empieza por re
 control: {"ia":["Leer los correos del día y clasificarlos según tus criterios.","Preparar un resumen separado por cada cuenta.","Señalar posibles cotizaciones y solicitudes de nuevos clientes."],"tu":["Las clasificaciones que generen dudas.","Las solicitudes de nuevos clientes.","El resumen diario, para comprobar que no falte información."],"nunca":["Enviar respuestas en tu nombre.","Borrar correos de cualquiera de tus cuentas.","Dar acceso a cuentas bancarias."]}
 faq: [{"p":"¿Tengo que unir todas mis cuentas de correo?","r":"No es necesario. Puedes mantener cada cuenta separada y pedir un resumen que indique de qué bandeja viene cada mensaje. Así conservas la organización que ya utiliza tu equipo."},{"p":"¿Qué hago si la IA clasifica mal un correo?","r":"Corrige la clasificación y anota qué criterio faltó. Después ajusta las instrucciones y vuelve a revisar una muestra de mensajes antes de ampliar el uso de la herramienta."},{"p":"¿Puede la IA preparar respuestas por mí?","r":"Sí, puede preparar borradores para que los revises. Antes de enviarlos, comprueba los datos, el tono y cualquier compromiso que incluyan. El envío debe quedar en tus manos."},{"p":"¿Qué información conviene proteger?","r":"Evita compartir contraseñas, datos bancarios y documentos confidenciales que no sean necesarios. Antes de conectar una cuenta, revisa los permisos y las condiciones de privacidad de la herramienta."}]
 cta: "Hablemos de tu negocio y de cómo organizas tus correos"
-servicio: "Tu equipo de bots, llave en mano"
+servicio: "Tu equipo de asistentes, llave en mano"
 ejemplo: true
 ---
 

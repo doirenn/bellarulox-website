@@ -1,0 +1,75 @@
+---
+import GraciasFormScript from '../../components/GraciasFormScript.astro';
+import Base from '../../layouts/Base.astro';
+import { AGENDA_FORM_ENDPOINT, GRACIAS_FORMULARIO_VISIBLE, EMAIL } from '../../data/site';
+import '../../styles/tema.css';
+import '../../styles/nuevas.css';
+
+const preguntas = [
+  { id: 'tarea', q: '¿Qué tarea te quita más tiempo cada semana?' },
+  { id: 'perdidas', q: '¿Dónde se te pierden cosas: en el correo, en WhatsApp o en hojas de cálculo?' },
+  { id: 'automático', q: 'Si mañana algo funcionara solo, sin que tuvieras que estar encima, ¿qué sería?' },
+];
+const nombres = ['tarea', 'perdidas', 'automatizar'];
+---
+
+<Base
+  title="¡Listo, ya tenemos cita! | Bellarulox"
+  description="Te llegó a tu correo la confirmación con el enlace de Google Meet."
+  path="/gracias/"
+  noindex
+  look="c"
+>
+  <div class="nueva gr">
+    <section class="gr-hero">
+      <div class="wrap">
+        <div class="gr-confirmacion">
+          <span class="pill">Hablemos de tu negocio</span>
+          <h1>¡Listo, ya tenemos cita!</h1>
+          <p class="lede">Te llegó a tu correo la confirmación con el enlace de Google Meet. Si necesitas cambiar la hora, avísame con al menos 24 horas de anticipación.</p>
+        </div>
+      </div>
+    </section>
+
+    {GRACIAS_FORMULARIO_VISIBLE && (
+      <div class="fwrap gr-form-wrap">
+        <section class="front gr-front" aria-labelledby="gr-form-title">
+          <div class="wrap">
+            <div class="gr-card">
+              <span class="pill">Opcional</span>
+              <h2 id="gr-form-title">Ayúdame a preparar nuestra llamada (2 minutos)</h2>
+              <form id="gracias-form" class="gr-form" method="post" enctype="application/x-www-form-urlencoded" action={AGENDA_FORM_ENDPOINT || undefined} data-endpoint={AGENDA_FORM_ENDPOINT}>
+                <input type="hidden" name="formulario" value="gracias" />
+                <input type="hidden" name="idioma" value="es" />
+                {preguntas.map((p, i) => (
+                  <div class="fl">
+                    <label for={'gracias-' + nombres[i]}>{p.q}</label>
+                    <textarea class="in" id={'gracias-' + nombres[i]} name={nombres[i]} rows="3" maxlength="3000"></textarea>
+                  </div>
+                ))}
+                <div class="gr-trampa" aria-hidden="true">
+                  <label for="gracias-sitio-web">Deja este campo vacío</label>
+                  <input id="gracias-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+                <div class="gr-envio">
+                  <button class="btn bf" type="submit" id="gracias-enviar" disabled>Enviar mis respuestas</button>
+                  <noscript><p>Para enviar tus respuestas, activa JavaScript o escríbeme a <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</p></noscript>
+                  <p class="gr-mensaje" id="gracias-mensaje" role="status" aria-live="polite" hidden></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    )}
+
+    <section class="gr-cierre">
+      <div class="wrap">
+        <p><em>Nos vemos pronto,</em></p>
+        <p><em>Marian</em></p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+{GRACIAS_FORMULARIO_VISIBLE && <GraciasFormScript />}

@@ -1,52 +1,76 @@
-# Conectar los formularios de /agenda y /contacto
+# Conectar los formularios de /agenda y /gracias
 
-Estado: vista previa local. Todavía no hay ninguna hoja, script ni cuenta creada.
-El destino está vacío en `src/data/site.ts`:
+Estado: vista previa local. Todavía no hay ninguna hoja, script ni implementación creada.
 
-```ts
-export const AGENDA_FORM_ENDPOINT = ''; // POR CONECTAR
-```
+Una sola aplicación web de Google Apps Script, en la cuenta de Google de Marian, recibe los formularios:
 
-Mientras esté vacío, la web simula el envío: en /agenda aparece el calendario y en /contacto sale un aviso de vista previa.
+- **/agenda**: guarda cada envío en la pestaña **Agenda** y envía un correo a marianm@bellarulox.com.
+- **/gracias**: guarda cada envío en la pestaña **Preparación** y envía un correo a marianm@bellarulox.com.
+- El campo **formulario** indica de dónde viene el envío: **agenda** o **gracias**.
+- Se conserva también el formulario anterior de **/contacto**, que sigue desactivado y guardaría en **Contacto**.
 
-## Método recomendado: Google Apps Script + Google Sheets (sin costo)
+Marian no necesita crear las pestañas. El script las crea con el primer envío de cada formulario.
 
-Una sola aplicación web recibe los dos formularios:
+## Pasos para Marian
 
-- /agenda: guarda una fila en la pestaña **Agenda** y envía un correo a marianm@bellarulox.com.
-- /contacto: guarda una fila en la pestaña **Contacto** y envía un correo a marianm@bellarulox.com.
-- En los dos correos, «Responder» va directo al correo de la persona.
+1. Entra en tu cuenta de Google y abre **Google Drive**. Toca **Nuevo** y luego **Hojas de cálculo de Google**. Ponle un nombre, por ejemplo «Formularios bellarulox.com». No compartas la hoja públicamente.
+2. Dentro de esa hoja, abre **Extensiones** y luego **Apps Script**. Esto conecta el script con tu hoja.
+3. Borra lo que aparezca en **Código.gs**, pega todo el contenido del archivo **docs/apps-script-agenda.gs** y guarda con el ícono del disquete.
+4. Toca **Implementar** y luego **Nueva implementación**. En el engranaje de tipo de implementación, elige **Aplicación web**.
+5. En **Ejecutar como**, elige **Yo**. En **Quién tiene acceso**, elige **Cualquier persona**. Toca **Implementar**.
+6. Si Google te pide autorización, elige tu cuenta y acepta los permisos para usar la hoja y enviar correos.
+7. Copia la **URL de la aplicación web**, que termina en **/exec**, y entrégamela. La dirección que termina en **/dev** no sirve para la web.
 
-### Pasos (los hace Marian desde su cuenta de Google, cuando lo apruebe)
+## Después, esto lo hago yo
 
-1. En Google Drive, crear una hoja de cálculo nueva, por ejemplo «Formularios bellarulox.com».
-2. En esa hoja, abrir **Extensiones → Apps Script**.
-3. Borrar el contenido de `Código.gs`, pegar todo el contenido de `docs/apps-script-agenda.gs` y guardar.
-4. Pulsar **Implementar → Nueva implementación → Aplicación web**.
-   - Ejecutar como: **Yo**.
-   - Quién tiene acceso: **Cualquier persona**.
-5. Aceptar los permisos que pide Google (escribir en la hoja y enviar correos desde tu cuenta).
-6. Copiar la **URL de la aplicación web** (termina en `/exec`).
-7. Pegar esa URL en `AGENDA_FORM_ENDPOINT` de `src/data/site.ts` y volver a publicar el sitio.
-8. Hacer una prueba con datos ficticios desde /agenda y desde /contacto, y revisar la hoja y el correo.
+1. Pongo la URL **/exec** en **AGENDA_FORM_ENDPOINT**, en **src/data/site.ts**. Los dos formularios usan esa misma constante.
+2. Reviso las opciones en ese mismo archivo:
+   - **FORMULARIOS_ACTIVOS**: ahora está en **false**. Al cambiarlo a **true**, se muestra el formulario de **/agenda** y también el de **/contacto**.
+   - **GRACIAS_FORMULARIO_VISIBLE**: ahora está en **false** porque el formulario todavía no está conectado. Cámbialo a **true** cuando el destino esté configurado; así vuelven a aparecer el formulario y el enlace debajo del calendario de **/agenda**.
+3. Hago una prueba con datos ficticios y reviso que aparezca una fila en la pestaña correcta y que llegue un correo a marianm@bellarulox.com.
+4. Solo publico los cambios cuando Marian diga **ejecuta**.
 
-Si más adelante se cambia el código, hay que crear una **nueva versión** en «Administrar implementaciones» para que la URL use el cambio.
+## Cómo se asocian las respuestas de /gracias
 
-## Nota técnica sobre CORS
+El script busca el correo de la persona en este orden:
 
-Las aplicaciones web de Apps Script no responden a la verificación previa (preflight) de CORS.
-Por eso la web envía los datos como texto (`Content-Type: text/plain`) con `mode: 'no-cors'`.
-Así el navegador no bloquea el envío, pero la respuesta es opaca: la web sabe si hubo un fallo de red,
-pero no puede leer si Apps Script guardó bien la fila. Si Google devuelve un error interno, la persona
-igual verá el calendario. La hoja y el correo son la comprobación real.
+1. El parámetro **correo** o **email** de la dirección de la página, por ejemplo **https://bellarulox.com/gracias/?correo=persona@example.com**. También puede incluir **nombre**.
+2. Si la persona llenó el formulario de **/agenda** en la misma pestaña, el correo que escribió allí.
+3. Si no hay correo, la columna queda vacía.
 
-## Alternativa
+Si hay correo, el script busca en la pestaña **Agenda** el nombre correspondiente. El calendario de Google inserto en **/agenda** no envía el correo a **/gracias** por sí solo.
 
-Formspree (plan sin costo, con límite mensual de envíos): crea un formulario, da una URL de destino
-y reenvía cada envío por correo. Se puede conectar a Google Sheets con una integración.
-No se creó ninguna cuenta.
+## Si cambias el código del script
 
-## Privacidad
+Abre **Implementar**, luego **Administrar implementaciones**. Edita la implementación de la aplicación web, elige **Nueva versión** y guarda. Así se mantiene la misma URL **/exec**.
 
-La política de /privacidad ya dice que los datos se guardan 1 año. Conviene borrar de la hoja
-las filas con más de 1 año, o revisarlo cada cierto tiempo.
+## Cómo se envían los datos
+
+Los formularios envían los datos como formulario codificado (**application/x-www-form-urlencoded**), con **mode: 'no-cors'**. El script también acepta JSON.
+
+Con **no-cors**, el navegador no puede leer la respuesta JSON del script. La página muestra el mensaje de error si falla la conexión o si los datos no pasan la validación del formulario. Si el envío no da un error de red, muestra el mensaje de éxito. Por eso, al hacer la primera prueba, revisa la hoja y el correo.
+
+Mientras **AGENDA_FORM_ENDPOINT** esté vacío, ninguno de los dos formularios envía datos.
+
+## Limpieza automática de datos antiguos
+
+La política de **/privacidad** dice que los datos se guardan 1 año y después se borran automáticamente de Google Sheets.
+
+En el script, **LIMPIEZA_AUTOMATICA** está en **true**.
+
+Después de implementar la aplicación web:
+
+1. Vuelve al editor de Apps Script.
+2. En la lista de funciones de la parte superior, elige **configurarLimpiezaDiaria**.
+3. Toca **Ejecutar** y acepta los permisos si Google los pide, incluido el de programar tareas automáticas.
+4. En **Activadores**, comprueba que existe un activador diario para **borrarDatosAntiguos**.
+
+El activador se ejecuta cada día alrededor de las 3:00 a. m., hora de Ecuador, y borra las filas con más de 1 año de **Agenda**, **Preparación** y **Contacto**.
+
+Si Marian no ejecuta la función de configuración, el primer envío válido de un formulario crea el mismo activador automáticamente. Volver a ejecutar **configurarLimpiezaDiaria** no crea activadores duplicados.
+
+Después de cada limpieza que borre filas, el script envía un correo a marianm@bellarulox.com con la cantidad de filas borradas en cada pestaña, las fechas de los registros y un resumen. Si no se borra nada, no envía ese correo. La limpieza borra filas de Google Sheets; no borra los correos recibidos ni las citas de Google Calendar.
+
+Para desactivar la limpieza, cambia **LIMPIEZA_AUTOMATICA** a **false**, publica una nueva versión del script y elimina el activador en **Activadores**. Si la desactivas, actualiza también **/privacidad**.
+
+El formulario de **/agenda** también guarda en la columna **¿Qué te interesa?** el servicio elegido, incluida la opción **Web para mi negocio**. Si la pestaña **Agenda** ya existía, el script agrega esa columna al final.

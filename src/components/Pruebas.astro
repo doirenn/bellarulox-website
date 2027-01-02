@@ -1,0 +1,51 @@
+---
+import pruebasCss from '../styles/pruebas.css?raw';
+const resenas = [
+  { texto: '¡Increíblemente rápido!', pais: 'Estados Unidos' },
+  { texto: 'Me encantó el resultado final.', pais: 'Estados Unidos' },
+  { texto: 'Me costaba hacerlo por mi cuenta, y como Bella ya había trabajado conmigo antes, volví con ella de inmediato. Otra vez, una gran respuesta. Gracias, Bella.', pais: 'Australia' },
+  { texto: 'Muy profesional, casi sin correcciones, entiende el trabajo a la primera. Es mi segundo pedido y estoy feliz con su trabajo. Quiero seguir trabajando con ella. La recomiendo al 100\u00a0%.', pais: 'Estados Unidos' },
+  { texto: '¡Me encantaron todos los diseños! Bellarulox entregó exactamente lo que buscaba. Definitivamente volveré.', pais: 'Estados Unidos' },
+  { texto: 'Excelente para trabajar: entrega rápida y muy buena comunicación. Volveré por más.', pais: 'Estados Unidos' },
+  { texto: 'Soy baby boomer, no millennial, así que puedo ser difícil. Pero fue paciente y me entregó exactamente lo que esperaba. La recomiendo y volvería a trabajar con ella.', pais: 'Perú' },
+  { texto: 'Gran servicio, gran comunicación. La recomiendo.', pais: 'Estados Unidos' },
+  { texto: 'Excelente trabajo, como siempre. ¡La recomiendo muchísimo!', pais: 'Estados Unidos' },
+];
+---
+
+<div class="pruebas-wrap">
+  <style is:inline set:html={pruebasCss}></style>
+  <section class="pruebas" id="opiniones" aria-labelledby="pruebas-titulo">
+    <div class="wrap">
+      <div class="pruebas-head">
+        <span class="pill">Opiniones</span>
+        <h2 id="pruebas-titulo">Lo que dicen quienes han trabajado conmigo</h2>
+      </div>
+
+      <div class="pruebas-destacados">
+        <article class="pruebas-historia" aria-labelledby="pruebas-historia-titulo">
+          <h3 id="pruebas-historia-titulo">Una franquicia de depilación y estética</h3>
+          <p class="pruebas-frase"><em>Un día, el WhatsApp del negocio desapareció.</em></p>
+          <p>Tenían años de trayectoria y locales en varias ciudades de Ecuador, y por ese número les llegaban las citas de toda la semana. De pronto los clientes escribían y nadie les respondía. Los que los buscaban en Google encontraban datos viejos y ni un solo servicio.</p>
+          <p>Hoy tienen un número nuevo, conectado y protegido para que eso no les vuelva a pasar. Quien los busca en Google ve sus servicios al día, y cada ciudad tiene su propia página para pedir cita por WhatsApp con un clic.</p>
+        </article>
+
+        <figure class="pruebas-testimonio">
+          <blockquote>
+            <p>«Mi día se iba entre reuniones, correos y pendientes, y yo era el cuello de botella de todo. Pensé que ordenar esto me iba a tomar meses. Al día siguiente de mi segunda sesión con Marian, mi asistente ya estaba en mis reuniones de Zoom tomando notas, pasándome lo importante y ayudándome con mi calendario. Marian no solo me lo dejó funcionando, me enseñó a crear mis propios asistentes, y el primero que hice solo me resolvió algo mientras yo estaba en la peluquería. Ya estoy viendo los resultados del tiempo que recuperé. Por eso le pedí a mi jefe que siguiéramos un mes más.»</p>
+          </blockquote>
+          <figcaption>Director de operaciones, empresa de eventos y artistas</figcaption>
+        </figure>
+      </div>
+
+      <div class="pruebas-resenas">
+        {resenas.map((r) => (
+          <figure class="pruebas-resena">
+            <blockquote><p>«{r.texto}»</p></blockquote>
+            <figcaption>{r.pais}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>

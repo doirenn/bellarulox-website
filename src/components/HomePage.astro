@@ -2,6 +2,8 @@
 import { agendaPath, type Locale } from '../i18n/ui';
 import { homeOf } from '../i18n/home';
 import { WORKSHOP_WAITLIST_URL } from '../data/site';
+import PreguntasFrecuentes from './PreguntasFrecuentes.astro';
+import Pruebas from './Pruebas.astro';
 
 interface Props {
   locale: Locale;
@@ -89,11 +91,11 @@ const motto = t.motto.join(' ');
         <p>{t.servicesLead}</p>
       </div>
       <p class="serv-contrata">{t.servicesHire}</p>
-      <div class="three">
+      <div class:list={['three', locale === 'es' && 'servicios-cuatro']}>
         {t.services.map((item) => (
           <article class="fc serv">
             <h3>{item.title}</h3>
-            <p class="serv-texto">{item.text}</p>
+            {locale === 'es' && 'pregunta' in item ? <p class="serv-texto"><em>{item.pregunta}</em></p> : <p class="serv-texto">{item.text}</p>}
           </article>
         ))}
       </div>
@@ -104,6 +106,8 @@ const motto = t.motto.join(' ');
     </div>
   </section>
 </div>
+
+{locale === 'es' && <Pruebas />}
 
 <section class="how" id="como-trabajo">
   <div class="wrap">
@@ -164,6 +168,8 @@ const motto = t.motto.join(' ');
   </div>
 </section>
 
+{locale === 'es' ? <PreguntasFrecuentes kicker={t.faqKicker} title={t.faqTitle} lead={t.faqLead} items={t.faqs} /> : (
+<>
 <section class="faq-c" id="preguntas">
   <div class="wrap faq-wrap">
     <div>
@@ -181,6 +187,8 @@ const motto = t.motto.join(' ');
     </div>
   </div>
 </section>
+</>
+)}
 
 <div class="talkw">
   <section class="talk">

@@ -1,0 +1,188 @@
+/* /servicios y /gracias, con el estilo aprobado del Home. */
+body.page-c .nueva .pill {
+  background: #F43B86;
+  color: #17121D;
+  max-width: 100%;
+  line-height: 1.4;
+}
+body.page-c .nueva .tema-hero .btn,
+body.page-c .nueva .btn.bf {
+  background: #F43B86;
+  color: #17121D;
+}
+
+body.page-c .nueva .sv-indice { list-style: none; display: grid; gap: 22px; padding: 0; margin: 24px 0 0; }
+body.page-c .nueva .sv-indice a {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  font: 800 clamp(23px, 2.3vw, 30px)/1.12 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -.02em;
+  color: #1A1224;
+}
+body.page-c .nueva .sv-indice a:hover { color: #4B0082; }
+body.page-c .nueva .sv-indice span,
+body.page-c .nueva .sv-num {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #4B0082;
+  color: #fff;
+  font: 800 22px 'Bricolage Grotesque', sans-serif;
+}
+body.page-c .nueva .sv-indice li:nth-child(n) span,
+body.page-c .nueva .sv-card:nth-child(n) .sv-num { background: #4B0082; color: #fff; }
+body.page-c .nueva .sv-card-contenido { display: grid; gap: 22px; justify-items: start; min-width: 0; }
+body.page-c .nueva .sv-card .sv-card-texto a.sv-enlace {
+  color: #4B0082;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+  font-weight: 700;
+}
+body.page-c .nueva .sv-card a.sv-secundario {
+  display: inline-flex;
+  padding: 0 28px;
+  margin: 0;
+  background: transparent;
+  border: 2px solid #4B0082;
+  color: #4B0082;
+  text-align: center;
+}
+body.page-c .nueva .sv-card a.sv-secundario:hover { background: #EBDDFA; }
+
+body.page-c .nueva .sv-detalle { padding: 64px 0; }
+body.page-c .nueva .sv-lista { display: grid; gap: 24px; }
+body.page-c .nueva .sv-card,
+body.page-c .nueva .sv-card:nth-child(even) {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 44px;
+  align-items: center;
+  margin: 0;
+  padding: 40px;
+  scroll-margin-top: 24px;
+}
+body.page-c .nueva .sv-card-titulo { display: grid; justify-items: start; gap: 18px; min-width: 0; }
+body.page-c .nueva .sv-card h2 { font-size: 36px; line-height: 1.08; color: #17121D; }
+body.page-c .nueva .sv-card .sv-pregunta { font-size: 19px; line-height: 1.55; color: #4B0082; }
+body.page-c .nueva em { font-style: italic; }
+body.page-c .nueva .sv-card .sv-card-texto { font-size: 17.5px; line-height: 1.75; color: #17121D; }
+
+body.page-c .nueva .sv-pasos { padding: 90px 0; }
+body.page-c .nueva .sv-pasos .head { margin-bottom: 48px; }
+body.page-c .nueva .sv-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+body.page-c .nueva .sv-steps .st,
+body.page-c .nueva .sv-steps .st:nth-child(even) { margin: 0; padding: 30px 28px; }
+body.page-c .nueva .sv-steps .st h3 { font-size: 27px; color: #17121D; margin-bottom: 12px; }
+body.page-c .nueva .sv-steps .st p { font-size: 17px; line-height: 1.7; color: #2B2236; }
+body.page-c .nueva .sv-cta {
+  margin: 44px auto 12px;
+  padding: 44px 28px;
+  background: #4B0082;
+  border-radius: 40px;
+}
+
+body.page-c .nueva.gr .gr-hero { padding: 48px 0 28px; }
+body.page-c .nueva.gr .gr-confirmacion {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+body.page-c .nueva.gr h1 {
+  font-size: clamp(44px, 5.2vw, 72px);
+  color: #1A1224;
+  margin: 22px 0 26px;
+}
+body.page-c .nueva.gr .gr-hero .lede {
+  background: #FBE9A6;
+  border-radius: 32px;
+  padding: 28px 34px;
+  max-width: none;
+  font-size: 21px;
+  color: #17121D;
+}
+body.page-c .nueva.gr .gr-front { padding: 64px 0; }
+body.page-c .nueva.gr .gr-card {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  color: #17121D;
+  border-radius: 32px;
+  padding: 44px;
+}
+body.page-c .nueva.gr .gr-card h2 { font-size: clamp(30px, 3.4vw, 44px); margin: 18px 0 28px; color: #17121D; }
+body.page-c .nueva.gr .gr-form { display: grid; gap: 24px; position: relative; }
+body.page-c .nueva.gr .gr-form label { line-height: 1.5; }
+body.page-c .nueva.gr .gr-trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+body.page-c .nueva.gr .gr-envio {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  background: #4B0082;
+  border-radius: 24px;
+  padding: 24px;
+}
+body.page-c .nueva.gr .gr-envio button { border: 0; cursor: pointer; }
+body.page-c .nueva.gr .gr-envio button[disabled] { opacity: .7; cursor: default; }
+body.page-c .nueva.gr .gr-mensaje {
+  width: 100%;
+  background: #FBE9A6;
+  color: #17121D;
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+body.page-c .nueva.gr .gr-mensaje[hidden] { display: none; }
+body.page-c .nueva.gr .gr-envio noscript p { color: #fff; font-size: 15px; }
+body.page-c .nueva.gr .gr-cierre { padding: 40px 0 80px; }
+body.page-c .nueva.gr .gr-cierre .wrap > p {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #4B0082;
+}
+
+@media (max-width: 980px) {
+  body.page-c .nueva .sv-card,
+  body.page-c .nueva .sv-card:nth-child(even),
+  body.page-c .nueva .sv-steps { grid-template-columns: minmax(0, 1fr); }
+  body.page-c .nueva .sv-card { gap: 22px; }
+  body.page-c .nueva .sv-card:nth-child(even) { gap: 22px; }
+}
+@media (max-width: 640px) {
+  body.page-c .nueva .sv-detalle,
+  body.page-c .nueva.gr .gr-front { padding: 32px 0; border-radius: 32px; }
+  body.page-c .nueva .fwrap { padding-left: 12px; padding-right: 12px; }
+  body.page-c .nueva .front .wrap { padding-left: 14px; padding-right: 14px; }
+  body.page-c .nueva .sv-card,
+  body.page-c .nueva .sv-card:nth-child(even) { padding: 26px 22px; border-radius: 24px; }
+  body.page-c .nueva .sv-card h2 { font-size: 30px; }
+  body.page-c .nueva .sv-card .sv-pregunta { font-size: 17px; }
+  body.page-c .nueva .sv-card .sv-card-texto { font-size: 16px; }
+  body.page-c .nueva .sv-indice a { font-size: 23px; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  body.page-c .nueva .sv-indice span { width: 40px; height: 40px; font-size: 18px; }
+  body.page-c .nueva .sv-pasos { padding: 64px 0; }
+  body.page-c .nueva .sv-pasos .head h2 { font-size: 36px; }
+  body.page-c .nueva .sv-steps .st h3 { font-size: 25px; }
+  body.page-c .nueva .sv-cta { margin-top: 32px; padding: 28px 18px; border-radius: 28px; }
+  body.page-c .nueva.gr .gr-hero { padding-top: 36px; padding-bottom: 16px; }
+  body.page-c .nueva.gr h1 { font-size: 40px; }
+  body.page-c .nueva.gr .gr-hero .lede { font-size: 17px; padding: 22px 20px; border-radius: 24px; }
+  body.page-c .nueva.gr .gr-card { padding: 26px 20px; border-radius: 24px; }
+  body.page-c .nueva.gr .gr-envio { padding: 20px 16px; }
+  body.page-c .nueva.gr .gr-cierre { padding: 32px 0 56px; }
+  body.page-c .nueva.gr .gr-cierre .wrap > p { font-size: 21px; }
+}

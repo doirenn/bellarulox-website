@@ -10,7 +10,7 @@ respuesta: "Para implementar inteligencia artificial en pequeñas empresas, empi
 control: {"ia":["Resumir información y ordenar tareas repetitivas.","Preparar borradores a partir de instrucciones claras.","Señalar datos que faltan o necesitan revisión."],"tu":["La exactitud de la información y de los borradores.","Los permisos que tiene cada herramienta.","Las dudas y los errores que encuentre el equipo."],"nunca":["Enviar ofertas o propuestas sin aprobación.","Realizar transferencias o mover dinero.","Compartir contraseñas o información confidencial."]}
 faq: [{"p":"¿Con qué tarea conviene empezar?","r":"Elige una tarea que se repita, que tenga pasos claros y cuyo resultado puedas revisar fácilmente. Por ejemplo, resumir notas internas o preparar el borrador de un documento."},{"p":"¿Necesito cambiar las herramientas que ya uso?","r":"No siempre. Primero revisa qué permiten las herramientas actuales de tu negocio. Si puedes resolver la tarea con ellas, tu equipo tendrá menos cambios que aprender."},{"p":"¿Cómo evito que la IA haga algo sin permiso?","r":"Concede únicamente los permisos necesarios y exige aprobación humana para las acciones delicadas. Escribe estas reglas y revisa la configuración de cada herramienta para comprobar que las respeta."},{"p":"¿Qué hago si mi equipo tiene dudas sobre la IA?","r":"Empieza con una prueba acompañada y explica qué puede hacer la herramienta y qué no. Invita al equipo a registrar sus dudas y ajusta el proceso antes de usarlo en otras tareas."}]
 cta: "Hablemos de tu negocio y de cómo te gustaría usar la IA"
-servicio: "Diagnóstico de operación con IA"
+servicio: "Diagnóstico de tu operación"
 ejemplo: true
 ---
 
