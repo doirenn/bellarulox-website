@@ -29,8 +29,9 @@ export const SOCIALS = [
 export const JOB_TITLE = 'Consultora de IA y operaciones para negocios';
 
 /**
- * Dirección de la aplicación web de Google Apps Script que guarda
- * las respuestas de /agenda y /contacto en Google Sheets y envía el correo a marianm@bellarulox.com.
+ * URL /exec de la aplicación web de Google Apps Script que guarda
+ * las respuestas de /agenda (pestaña Agenda) y /gracias (pestaña Preparación)
+ * en Google Sheets y envía el correo a marianm@bellarulox.com.
  * Pasos: docs/conectar-formulario.md
  */
 export const AGENDA_FORM_ENDPOINT = '';
@@ -38,7 +39,8 @@ export const AGENDA_FORM_ENDPOINT = '';
 /**
  * Los formularios están desactivados: /agenda muestra directamente Google Calendar
  * y /contacto muestra el correo y WhatsApp.
- * Para activarlos, configura AGENDA_FORM_ENDPOINT y cambia esta opción a true.
+ * FORMULARIOS_ACTIVOS muestra el formulario de /agenda y el de /contacto.
+ * /gracias tiene su propio indicador: GRACIAS_FORMULARIO_VISIBLE.
  */
 export const FORMULARIOS_ACTIVOS: boolean = false;
 export const MOSTRAR_FORMULARIOS = FORMULARIOS_ACTIVOS && Boolean(AGENDA_FORM_ENDPOINT.trim());
@@ -50,3 +52,6 @@ export const MOSTRAR_FORMULARIOS = FORMULARIOS_ACTIVOS && Boolean(AGENDA_FORM_EN
  */
 export const BOOKING_EMBED_URL =
   'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1UyVSY3JOLC7Pwg6GCcg8MCI5bI4FKu0ILAkvOlrxfBfg0xftWxpz8oTvc7y8QWIFc5bm_ybmj?gv=true';
+
+/** Formulario de /gracias y enlace desde /agenda. Activar cuando el formulario esté conectado. */
+export const GRACIAS_FORMULARIO_VISIBLE: boolean = false;

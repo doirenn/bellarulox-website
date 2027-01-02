@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import TemaHero from '../../components/TemaHero.astro';
+import ServiciosActuales from '../../components/ServiciosActuales.astro';
+import PreguntasFrecuentes from '../../components/PreguntasFrecuentes.astro';
+import Pruebas from '../../components/Pruebas.astro';
+import { serviciosDetallados } from '../../data/servicios';
+import '../../styles/tema.css';
+import '../../styles/nuevas.css';
+
+const title = 'Formas de trabajar conmigo | Marian Montilla';
+const description = 'Si tu día se va en correos, mensajes y pendientes que nadie más puede resolver, aquí hay una salida a tu medida.';
+
+const pasos = [
+  { title: 'Hablemos de tu negocio.', text: 'Es una llamada gratis de 30 minutos. Me cuentas qué te quita tiempo y yo te digo con honestidad si puedo ayudarte.' },
+  { title: 'Te propongo el camino.', text: 'Te envío por correo cuál de los servicios te conviene y por qué, con un enlace privado para reservarlo.' },
+  { title: 'Empezamos a ordenar.', text: 'Desde la primera semana ya notas la diferencia.' },
+];
+
+const faq = [
+  { q: 'Me da miedo que la IA mande algo equivocado a un cliente.', a: 'Es el miedo más común y tiene solución. Los asistentes preparan, pero nada sale a un cliente ni toca tu dinero sin que tú lo apruebes.', open: true },
+  { q: 'No sé nada de tecnología. ¿Esto es para mí?', a: 'Sí. Si sabes explicar cómo trabaja tu negocio, yo me encargo de la parte técnica.' },
+  { q: '¿Tengo que cambiar las herramientas que ya uso?', a: 'Normalmente no. Trabajamos con tu correo, tu WhatsApp y tus hojas de cálculo.' },
+  { q: '¿Puedo empezar por uno y luego pasar a otro?', a: 'Sí. Muchos empiezan por el Diagnóstico y después deciden si lo implementamos juntos o te lo dejo armado.' },
+];
+---
+
+<Base title={title} description={description} path="/servicios/" look="c">
+  <div class="nueva">
+    <TemaHero nombre="Servicios" kicker="Servicios">
+      <Fragment slot="etiqueta">Servicios</Fragment>
+      <Fragment slot="titulo">Formas de trabajar conmigo</Fragment>
+      <Fragment slot="lead">Si tu día se va en correos, mensajes y pendientes que nadie más puede resolver, aquí hay una salida a tu medida.</Fragment>
+      <Fragment slot="nota">
+        <ol class="sv-indice">
+          {serviciosDetallados.map((s, i) => (
+            <li><a href={'#' + s.id}><span aria-hidden="true">{i + 1}</span>{s.title}</a></li>
+          ))}
+        </ol>
+      </Fragment>
+    </TemaHero>
+
+    <ServiciosActuales detallado />
+
+    <Pruebas />
+
+    <section class="how sv-pasos" id="como-empezamos">
+      <div class="wrap">
+        <div class="head">
+          <span class="pill">Cómo empezamos</span>
+          <h2>¿Cómo empezamos?</h2>
+        </div>
+        <ol class="sv-steps">
+          {pasos.map((p, i) => (
+            <li class="st">
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <h3>{p.title}</h3>{' '}
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="acts sv-cta">
+          <a class="btn bf" href="/agenda/">Hablemos de tu negocio</a>
+        </div>
+      </div>
+    </section>
+
+    <PreguntasFrecuentes kicker="Preguntas" title="Preguntas frecuentes" items={faq} />
+  </div>
+</Base>

@@ -27,6 +27,7 @@ import { MOSTRAR_FORMULARIOS, WHATSAPP_URL } from '../../data/site';
       <li><strong>WhatsApp</strong> (opcional).</li>
       <li><strong>¿Ya tomaste un taller conmigo?</strong> Si respondes que sí, también te pregunto <strong>¿Cuál?</strong></li>
       <li><strong>¿A qué se dedica tu negocio?</strong> Es decir, el giro de tu negocio y el tipo de cliente que atiendes.</li>
+      <li><strong>¿Qué te interesa?</strong> El servicio que te interesa (opcional).</li>
       <li><strong>¿Qué necesitas?</strong> Un espacio para escribir con tus palabras lo que necesitas.</li>
       <li><strong>Enlaces a tus redes sociales o web</strong> (opcional).</li>
     </ul>
@@ -48,6 +49,23 @@ import { MOSTRAR_FORMULARIOS, WHATSAPP_URL } from '../../data/site';
     </ul>
   </section>
 
+  <section id="preparacion-llamada">
+    <h2>Si respondes las preguntas para preparar la llamada</h2>
+    <p>Después de agendar, en la página de confirmación puedes enviar un formulario con tres preguntas opcionales. Si lo envías, recibo:</p>
+    <ul>
+      <li>Tu respuesta a <strong>¿Qué tarea te quita más tiempo cada semana?</strong> (opcional).</li>
+      <li>Tu respuesta a <strong>¿Dónde se te pierden cosas: en el correo, en WhatsApp o en hojas de cálculo?</strong> (opcional).</li>
+      <li>Tu respuesta a <strong>Si mañana algo funcionara solo, sin que tuvieras que estar encima, ¿qué sería?</strong> (opcional).</li>
+      <li>Tu <strong>correo electrónico</strong>, si ya lo conozco, por ejemplo si lo dejaste en el formulario de Agenda o si el enlace que te envié lo incluye. Si no lo conozco, este dato queda vacío.</li>
+    </ul>
+    <ul>
+      <li>Uso estas respuestas solo para <strong>preparar nuestra llamada</strong>.</li>
+      <li>Las guardo en una hoja de <strong>Google Sheets</strong> de mi cuenta de Google y recibo un correo con ellas en <a href="mailto:marianm@bellarulox.com">marianm@bellarulox.com</a>.</li>
+      <li>Las guardo durante <strong>1 año</strong>, el mismo tiempo que los demás datos de quienes agendan una llamada. Pasado ese tiempo, se borran automáticamente de Google Sheets.</li>
+      <li>Puedes pedirme que elimine estos datos escribiendo a <a href="mailto:marianm@bellarulox.com">marianm@bellarulox.com</a>.</li>
+    </ul>
+  </section>
+
   <section id="contacto">
     <h2>Si me escribes desde Contacto</h2>
 {MOSTRAR_FORMULARIOS ? (
@@ -66,7 +84,7 @@ import { MOSTRAR_FORMULARIOS, WHATSAPP_URL } from '../../data/site';
     <ul>
       <li>Uso estos datos solo para <strong>responder tu mensaje</strong>.</li>
       <li>Los cuido igual que los datos de quienes agendan una llamada: <strong>no los vendo</strong> y, si uso herramientas de inteligencia artificial, siempre es con <strong>revisión humana</strong>.</li>
-      <li>Los guardo durante <strong>1 año</strong>.</li>
+      <li>Los guardo durante <strong>1 año</strong>. Si me escribes desde el formulario de Contacto, esos datos se borran automáticamente de Google Sheets pasado ese tiempo.</li>
       <li>Si quieres consultar, corregir o eliminar tus datos, escríbeme a <a href="mailto:marianm@bellarulox.com">marianm@bellarulox.com</a>.</li>
     </ul>
   </section>
@@ -83,8 +101,10 @@ import { MOSTRAR_FORMULARIOS, WHATSAPP_URL } from '../../data/site';
   <section>
     <h2>Cuánto tiempo guardo tus datos</h2>
     <ul>
-      <li>Guardo los datos de las personas que agendan una llamada durante <strong>1 año</strong>.</li>
-      <li>Los mensajes que recibo desde Contacto también se guardan durante <strong>1 año</strong>.</li>
+      <li>Guardo los datos de las personas que agendan una llamada durante <strong>1 año</strong>. Los datos del formulario de Agenda se borran automáticamente de Google Sheets pasado ese tiempo.</li>
+      <li>Los mensajes que recibo desde Contacto también se guardan durante <strong>1 año</strong>. Los del formulario de Contacto se borran automáticamente de Google Sheets pasado ese tiempo.</li>
+      <li>Las respuestas opcionales para preparar la llamada, y el correo asociado si lo conozco, también se guardan durante <strong>1 año</strong> y se borran automáticamente de Google Sheets pasado ese tiempo.</li>
+      <li>La hoja de Google Sheets se revisa automáticamente cada día.</li>
       <li>Si antes quieres pedir que los elimine, puedes escribirme al correo de esta página.</li>
     </ul>
   </section>

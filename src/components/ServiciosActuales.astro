@@ -1,8 +1,40 @@
 ---
 import { homeOf } from '../i18n/home';
-interface Props { intro?: string }
-const { intro = 'Puedes elegir la forma de trabajar que mejor encaje con tu negocio.' } = Astro.props;
+import { serviciosDetallados } from '../data/servicios';
+interface Props { intro?: string; detallado?: boolean }
+const { intro = 'Puedes elegir la forma de trabajar que mejor encaje con tu negocio.', detallado = false } = Astro.props;
 const t = homeOf('es');
+---
+{detallado ? (
+<div class="fwrap">
+  <section class="front sv-detalle">
+    <div class="wrap">
+      <div class="sv-lista">
+        {serviciosDetallados.map((item, i) => (
+          <article class="fc sv-card" id={item.id}>
+            <div class="sv-card-titulo">
+              <span class="sv-num" aria-hidden="true">{i + 1}</span>
+              <h2>{item.title}</h2>
+              <p class="sv-pregunta"><em>{item.pregunta}</em></p>
+            </div>
+            <div class="sv-card-contenido">
+              <p class="sv-card-texto">
+                {item.id === 'web' ? (
+                  <>{item.descripcion.split('sitios.bellarulox.com')[0]}<a class="sv-enlace" href="https://sitios.bellarulox.com/" target="_blank" rel="noopener noreferrer">sitios.bellarulox.com</a>{item.descripcion.split('sitios.bellarulox.com')[1]}</>
+                ) : item.descripcion}
+              </p>
+              {item.id === 'web' && (
+                <a class="btn bo sv-secundario" href="https://sitios.bellarulox.com/" target="_blank" rel="noopener noreferrer">Ver ejemplos de sitios</a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+) : (
+<>
 ---
 <div class="fwrap">
   <section class="front" id="servicios">
@@ -13,7 +45,7 @@ const t = homeOf('es');
         <p>{intro}</p>
       </div>
       <p class="serv-contrata">{t.servicesHire}</p>
-      <div class="three">
+      <div class="three servicios-cuatro">
         {t.services.map((item) => (
           <article class="fc serv">
             <h3>{item.title}</h3>
@@ -36,3 +68,5 @@ const t = homeOf('es');
     </div>
   </section>
 </div>
+</>
+)}

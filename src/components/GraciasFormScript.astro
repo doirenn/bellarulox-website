@@ -1,0 +1,85 @@
+<script>
+  const form = document.getElementById('gracias-form') as HTMLFormElement | null;
+  const boton = document.getElementById('gracias-enviar') as HTMLButtonElement | null;
+  const mensaje = document.getElementById('gracias-mensaje');
+
+  if (form && boton && mensaje) {
+    boton.disabled = false;
+    const mostrar = (texto: string) => {
+      mensaje.textContent = texto;
+      mensaje.hidden = false;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (boton.disabled) return;
+      mensaje.hidden = true;
+      const datos = new FormData(form);
+      const valor = (nombre: string) => (datos.get(nombre) || '').toString().trim();
+      const exito = '¡Gracias! Recibí tus respuestas.';
+
+      // Campo trampa: si un robot lo llenó, no se envía nada.
+      if (valor('sitio_web') !== '') {
+        form.reset();
+        mostrar(exito);
+        return;
+      }
+
+      const endpoint = (form.getAttribute('data-endpoint') || '').trim();
+      if (!endpoint) {
+        mostrar('Este formulario todavía no está disponible. Tus respuestas no se enviaron. Tu cita sigue confirmada.');
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      let nombre = '';
+      let correo = '';
+      const correoUrl = (params.get('correo') || params.get('email') || '').trim();
+      if (correoUrl) {
+        correo = correoUrl;
+        nombre = (params.get('nombre') || '').trim();
+      } else {
+        try {
+          const guardado = JSON.parse(sessionStorage.getItem('bellarulox-agenda') || 'null');
+          if (guardado && typeof guardado.correo === 'string') {
+            correo = guardado.correo.trim();
+            nombre = typeof guardado.nombre === 'string' ? guardado.nombre.trim() : '';
+          }
+        } catch {}
+      }
+      if (correo && (correo.length > 160 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(correo))) {
+        correo = '';
+      }
+      const cuerpo: Record<string, string> = {
+        formulario: 'gracias',
+        idioma: 'es',
+        nombre: correo ? nombre.slice(0, 120) : '',
+        correo,
+        tarea: valor('tarea'),
+        perdidas: valor('perdidas'),
+        automatizar: valor('automatizar'),
+        sitio_web: '',
+        pagina: window.location.origin + window.location.pathname,
+      };
+
+      boton.disabled = true;
+      boton.textContent = 'Enviando…';
+      try {
+        // Formulario codificado y no-cors evitan la verificación previa de CORS.
+        // La respuesta es opaca: el navegador solo detecta fallos de red.
+        await fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(cuerpo),
+        });
+        form.reset();
+        mostrar(exito);
+      } catch {
+        mostrar('No se pudieron enviar tus respuestas. Inténtalo de nuevo o escríbeme a marianm@bellarulox.com.');
+      } finally {
+        boton.disabled = false;
+        boton.textContent = 'Enviar mis respuestas';
+      }
+    });
+  }
+</script>

@@ -36,6 +36,7 @@ const podcastHref = SPOTIFY_SHOW;
       <div>
         <h4>{t.more}</h4>
         <ul>
+          {locale === 'es' && <li><a href="/servicios/">Servicios</a></li>}
           <li><a href={agendaPath(locale)}>{t.agenda}</a></li>
           <li><a href={podcastHref} target="_blank" rel="noopener">{t.podcast}</a></li>
           <li><a href={faqHref}>{t.faq}</a></li>
@@ -87,6 +88,7 @@ const podcastHref = SPOTIFY_SHOW;
       <div>
         <h4>{t.more}</h4>
         <ul>
+          {locale === 'es' && <li><a href="/servicios/">Servicios</a></li>}
           <li><a href={agendaPath(locale)}>{t.agenda}</a></li>
           <li><a href={podcastHref} target="_blank" rel="noopener">{t.podcast}</a></li>
           <li><a href={faqHref}>{t.faq}</a></li>

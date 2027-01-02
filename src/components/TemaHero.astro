@@ -2,11 +2,11 @@
 interface Props {
   nombre: string;
   kicker: string;
-  cita: string;
-  texto: string;
+  cita?: string;
+  texto?: string;
   tono?: 'amarillo' | 'lila';
 }
-const { nombre, kicker, cita, texto, tono = 'amarillo' } = Astro.props;
+const { nombre, kicker, cita = '', texto, tono = 'amarillo' } = Astro.props;
 ---
 <section class="tema-hero">
   <div class="wrap">
@@ -22,7 +22,7 @@ const { nombre, kicker, cita, texto, tono = 'amarillo' } = Astro.props;
     <aside class:list={['tema-nota', tono === 'lila' && 'tema-nota-lila']}>
       <span class="tema-nota-tag">{kicker}</span>
       {cita && <p class="tema-nota-cita">«{cita}»</p>}
-      <p>{texto}</p>
+      {Astro.slots.has('nota') ? <slot name="nota" /> : <p>{texto}</p>}
     </aside>
   </div>
 </section>
